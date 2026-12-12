@@ -8,6 +8,7 @@ import { useExperience } from "@/context/ExperienceContext";
 import { playSoftChime } from "@/lib/soundEffects";
 import { WaxSeal } from "@/components/shared/WaxSeal";
 import { FloatingPetals } from "@/components/animations/FloatingPetals";
+import { AutoTypedLetter, TypewriterText } from "@/components/animations/TypewriterText";
 
 interface FinalReason1001Props {
   reason: ReasonItem;
@@ -95,13 +96,19 @@ export function FinalReason1001({ reason, onPrev }: FinalReason1001Props) {
                   REASON 1001
                 </span>
 
-                <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#FFF9F5] leading-tight gold-glow-text">
-                  “{reason.text}”
-                </h2>
+                <TypewriterText
+                  as="h2"
+                  text={`“${reason.text}”`}
+                  speedMs={22}
+                  className="font-editorial text-3xl sm:text-5xl font-semibold text-[#FFF9F5] leading-tight gold-glow-text"
+                />
 
-                <p className="mt-4 font-handwriting text-3xl text-[#F7DDE5]">
-                  “You&apos;re Muskaan. And that&apos;s already enough.”
-                </p>
+                <TypewriterText
+                  text="“You're Muskaan. And that's already enough.”"
+                  speedMs={22}
+                  delayMs={900}
+                  className="mt-4 font-handwriting text-3xl text-[#F7DDE5]"
+                />
               </div>
 
               <article className="letter-paper rounded-3xl p-7 sm:p-11">
@@ -109,16 +116,15 @@ export function FinalReason1001({ reason, onPrev }: FinalReason1001Props) {
                   Dil Se Ek Aakhiri Baat,
                 </p>
 
-                <div className="space-y-4 text-base sm:text-[17px] leading-[1.9] text-[#30232B]">
-                  {FINAL_1001_LETTER_PARAGRAPHS.map((p, idx) => (
-                    <p key={idx}>{p}</p>
-                  ))}
-                </div>
+                <AutoTypedLetter
+                  paragraphs={FINAL_1001_LETTER_PARAGRAPHS}
+                  speedMs={11}
+                  paragraphClassName="text-base sm:text-[17px] leading-[1.9] text-[#30232B]"
+                  signature="With love & accountability, Vandan"
+                  signatureClassName="mt-8 pt-5 border-t border-[#D88C9A]/30 font-handwriting text-3xl text-[#571F35]"
+                />
 
-                <div className="mt-8 pt-5 border-t border-[#D88C9A]/30 flex flex-wrap items-center justify-between gap-4">
-                  <p className="font-handwriting text-3xl text-[#571F35]">
-                    — With love &amp; accountability, Vandan
-                  </p>
+                <div className="mt-4 flex justify-end">
                   <button
                     type="button"
                     onClick={onPrev}

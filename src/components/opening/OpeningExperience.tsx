@@ -19,13 +19,14 @@ import { playSoftChime } from "@/lib/soundEffects";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { BotanicalDivider } from "@/components/shared/BotanicalDivider";
 import { CinematicIntro } from "@/components/opening/CinematicIntro";
+import { AutoTypedLetter, TypewriterText } from "@/components/animations/TypewriterText";
 
 type InvitationState = "initial" | "need_time" | "opening" | "letter_open";
 
 const INVITATION_LINES = [
   "Me tumhe kuch dikhana chahta hu.",
-  "Isme meri feelings hain, meri memories hain, meri galtiyon ka realisation hai — aur woh saari chhoti chhoti baatein hain jo shayad me hamesha properly express nahi kar paaya.",
-  "Ye website sirf dekhne ke liye nahi, balki har ek chapter ko feel karne ke liye banayi hai.",
+  "Isme meri feelings hain,\nmeri memories hain,\nmeri galtiyon ka realisation hai,\naur woh saari chhoti chhoti baatein hain\njo shayad me hamesha properly express nahi kar paaya.",
+  "Ye website sirf dekhne ke liye nahi,\nbalki har ek chapter ko feel karne ke liye banayi hai.",
   "Jab tum comfortable ho tab padhna.",
 ];
 
@@ -85,14 +86,14 @@ export function OpeningExperience() {
           </button>
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {(state === "initial" || state === "need_time") && (
             <motion.div
               key="intro-card"
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 1, y: 0 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.45 }}
               className="relative glass-romantic rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-center"
             >
               {/* Wax seal crest */}
@@ -108,16 +109,20 @@ export function OpeningExperience() {
                 {CHAPTER_1_OPENING.heading}
               </h1>
 
-              <p className="mt-2 font-handwriting text-3xl sm:text-4xl text-[#F7DDE5]">
-                {CHAPTER_1_OPENING.subheading}
-              </p>
+              <TypewriterText
+                text={CHAPTER_1_OPENING.subheading}
+                speedMs={30}
+                className="mt-2 font-handwriting text-3xl sm:text-4xl text-[#F7DDE5]"
+              />
 
               <BotanicalDivider />
 
-              <div className="max-w-2xl mx-auto space-y-5 text-base sm:text-lg leading-relaxed text-[#FFF9F5]/90">
-                {INVITATION_LINES.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
+              <div className="max-w-2xl mx-auto text-center">
+                <AutoTypedLetter
+                  paragraphs={INVITATION_LINES}
+                  speedMs={14}
+                  paragraphClassName="text-base sm:text-lg leading-[1.9] text-[#FFF9F5]/92"
+                />
               </div>
 
               {state === "need_time" && (
@@ -243,15 +248,13 @@ export function OpeningExperience() {
                   {CHAPTER_1_OPENING.revealedLetter.salutation}
                 </h2>
 
-                <div className="space-y-4 text-base sm:text-[17px] leading-[1.85] text-[#30232B]">
-                  {CHAPTER_1_OPENING.revealedLetter.paragraphs.map((p, idx) => (
-                    <p key={idx}>{p}</p>
-                  ))}
-                </div>
-
-                <p className="mt-8 font-handwriting text-3xl text-[#571F35]">
-                  {CHAPTER_1_OPENING.revealedLetter.signOff}
-                </p>
+                <AutoTypedLetter
+                  paragraphs={CHAPTER_1_OPENING.revealedLetter.paragraphs}
+                  speedMs={12}
+                  paragraphClassName="text-base sm:text-[17px] leading-[1.9] text-[#30232B]"
+                  signature={CHAPTER_1_OPENING.revealedLetter.signOff}
+                  signatureClassName="mt-8 font-handwriting text-3xl text-[#571F35]"
+                />
 
                 <div className="mt-8 pt-6 border-t border-[#D6B77A]/35 flex flex-wrap items-center justify-between gap-4">
                   <button

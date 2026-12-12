@@ -12,6 +12,7 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { HandwrittenNote } from "@/components/shared/HandwrittenNote";
 import { BotanicalDivider } from "@/components/shared/BotanicalDivider";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 const MISTAKE_ENVELOPES = [
   {
@@ -19,7 +20,7 @@ const MISTAKE_ENVELOPES = [
     title: CHAPTER_4_CONTENT.sections[0].heading,
     whatHappened: CHAPTER_4_CONTENT.sections[0].body,
     whyItHurt: "Overthinking aur unwarranted doubts insaan ko thaka dete hain aur safe feel nahi hone dete.",
-    understoodNow: "Meri anxieties ka bojh tum par nahi padna chahiye tha — unhe sambhalna meri zimmedari hai.",
+    understoodNow: "Meri anxieties ka bojh tum par nahi padna chahiye tha, unhe sambhalna meri zimmedari hai.",
     needsToChange: "Pause karna, bharosa rakhna, aur bina assumptions ke shaanti se poochhna.",
   },
   {
@@ -35,7 +36,7 @@ const MISTAKE_ENVELOPES = [
     title: CHAPTER_4_CONTENT.sections[2].heading,
     whatHappened: CHAPTER_4_CONTENT.sections[2].body,
     whyItHurt: "Ek hi pattern baar-baar repeat hone se lagta hai ki meri feelings ki value nahi hai.",
-    understoodNow: "Tumne sirf basic care, dhyaan aur consistency maangi thi — kuch extra nahi.",
+    understoodNow: "Tumne sirf basic care, dhyaan aur consistency maangi thi, kuch extra nahi.",
     needsToChange: "Words ke bajaye roz ke chhote habits mein dhyan aur improvement dikhana.",
   },
   {
@@ -43,7 +44,7 @@ const MISTAKE_ENVELOPES = [
     title: CHAPTER_4_CONTENT.sections[3].heading,
     whatHappened: CHAPTER_4_CONTENT.sections[3].body,
     whyItHurt: "Blame shift karne se saamne wale ko lagta hai ki uske dard ki koi jagah nahi hai.",
-    understoodNow: "Meri har galat reaction ke liye sirf me khud zimmedar hu — tum nahi.",
+    understoodNow: "Meri har galat reaction ke liye sirf me khud zimmedar hu, tum nahi.",
     needsToChange: "Bina kisi 'agar-magar' ke seedhi accountability lena.",
   },
 ];
@@ -72,9 +73,11 @@ export function Chapter04Accountability() {
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#FFF9F5]">
               Meri Galtiyan, Meri Zimmedari
             </h2>
-            <p className="text-base sm:text-lg leading-[1.85] text-[#FFF9F5]/90">
-              {CHAPTER_4_CONTENT.intro}
-            </p>
+            <TypewriterText
+              text={CHAPTER_4_CONTENT.intro}
+              speedMs={14}
+              className="text-base sm:text-lg leading-[1.85] text-[#FFF9F5]/90"
+            />
           </div>
           <div className="md:col-span-5">
             <PolaroidCard

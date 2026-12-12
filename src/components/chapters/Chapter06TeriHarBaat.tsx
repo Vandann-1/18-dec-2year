@@ -10,11 +10,12 @@ import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { HandwrittenNote } from "@/components/shared/HandwrittenNote";
 import { FunnyMemory } from "@/components/videos/FunnyMemory";
 import { BotanicalDivider } from "@/components/shared/BotanicalDivider";
+import { AutoTypedLetter, TypewriterText } from "@/components/animations/TypewriterText";
 
 const CONVERSATION_MEMORY_CARDS = [
   {
     id: "c1",
-    sheSaid: "“Tum sunte ho par samajhte nahi ho — mujhe baar-baar ek hi baat kyun bolni padti hai?”",
+    sheSaid: "“Tum sunte ho par samajhte nahi ho, mujhe baar-baar ek hi baat kyun bolni padti hai?”",
     understoodNow:
       "Tab mujhe lagta tha ki chup rehkar sun lena kaafi hai. Ab samajh aata hai ki sunne ka matlab hai saamne wale ke dard ko mehsoos karna aur uspar kaam karna.",
     lesson: "Listening = Empathy + Action, sirf shabd sunna nahi.",
@@ -28,7 +29,7 @@ const CONVERSATION_MEMORY_CARDS = [
   },
   {
     id: "c3",
-    sheSaid: "“Meri narazgi isliye hoti hai kyunki mujhe farq padta hai — jis din farq nahi padega, us din bolna hi band kar dungi.”",
+    sheSaid: "“Meri narazgi isliye hoti hai kyunki mujhe farq padta hai, jis din farq nahi padega, us din bolna hi band kar dungi.”",
     understoodNow:
       "Teri har daant aur shikayat ke peeche ek umeed thi ki me sudhar jaunga. Uss umeed ki izzat rakhna meri sabse badi zimmedari hai.",
     lesson: "Complaints ko 'drama' nahi, ek care ki awaaz samajhna.",
@@ -54,9 +55,12 @@ export function Chapter06TeriHarBaat() {
           <p className="text-[11px] uppercase tracking-[0.26em] text-[#D6B77A] font-semibold mb-3">
             Sunna Aur Samajhna
           </p>
-          <blockquote className="font-editorial text-2xl sm:text-4xl font-semibold text-[#FFF9F5] leading-[1.35] max-w-3xl mx-auto gold-glow-text">
-            “{CHAPTER_6_CONTENT.highlightQuote}”
-          </blockquote>
+          <TypewriterText
+            as="blockquote"
+            text={`“${CHAPTER_6_CONTENT.highlightQuote}”`}
+            speedMs={17}
+            className="font-editorial text-2xl sm:text-4xl font-semibold text-[#FFF9F5] leading-[1.4] max-w-3xl mx-auto gold-glow-text"
+          />
         </div>
       </ScrollReveal>
 
@@ -141,10 +145,12 @@ export function Chapter06TeriHarBaat() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1} className="lg:col-span-7">
-          <div className="letter-paper rounded-3xl p-6 sm:p-10 space-y-5 text-base sm:text-[17px] leading-[1.9]">
-            {CHAPTER_6_CONTENT.paragraphs.map((para, idx) => (
-              <p key={idx}>{para}</p>
-            ))}
+          <div className="letter-paper rounded-3xl p-6 sm:p-10">
+            <AutoTypedLetter
+              paragraphs={CHAPTER_6_CONTENT.paragraphs}
+              speedMs={11}
+              paragraphClassName="text-base sm:text-[17px] leading-[1.9] text-[#30232B]"
+            />
           </div>
         </ScrollReveal>
       </div>
@@ -167,7 +173,7 @@ export function Chapter06TeriHarBaat() {
                 Thodi Hasi, Par Poori Izzat Ke Saath
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-[#F7DDE5]/90">
-                Hamesha har cheez bhaari nahi rakhni, Muskaan. Hum dono ke beech jab tu gussa hoti hai toh kabhi-kabhi halat bilkul is meme jaisi ho jaati hai — par mazaak se hatkar, aaj mujhe sach mein samajh aata hai ki teri har complaint dil se aati hai, aur uski respect sabse pehle hai.
+                Hamesha har cheez bhaari nahi rakhni, Muskaan. Hum dono ke beech jab tu gussa hoti hai toh kabhi-kabhi halat bilkul is meme jaisi ho jaati hai, par mazaak se hatkar, aaj mujhe sach mein samajh aata hai ki teri har complaint dil se aati hai, aur uski respect sabse pehle hai.
               </p>
             </div>
             <HandwrittenNote stamp="From Heart" tilt="right">

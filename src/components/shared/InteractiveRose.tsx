@@ -66,7 +66,7 @@ export function InteractiveRose({
 
         <span className="mt-3 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#D6B77A] font-medium group-hover:text-[#F7DDE5] transition-colors">
           <Sparkles className="w-3.5 h-3.5" />
-          {bloomed ? "Rose Bloomed — Tap to Fold" : title}
+          {bloomed ? "Rose Bloomed, Tap to Fold" : title}
         </span>
       </button>
 

@@ -67,7 +67,7 @@ export function ThousandThingsReader() {
           </h1>
 
           <p className="mt-3 font-handwriting text-2xl sm:text-3xl text-[#D88C9A]">
-            7 pages taaki tu aaram se har ek line padh sake — aur #1001 par ek dil se maafi
+            7 pages taaki tu aaram se har ek line padh sake, aur #1001 par ek dil se maafi
           </p>
         </header>
 
@@ -157,7 +157,7 @@ export function ThousandThingsReader() {
                     {FINAL_1001_APOLOGY_PARAGRAPH.replace(/^1001\.\s*/, "")}
                   </p>
                   <p className="mt-6 font-handwriting text-3xl text-[#571F35]">
-                    — With all my heart &amp; genuine apology, Vandan
+                   , With all my heart &amp; genuine apology, Vandan
                   </p>
                 </article>
               );

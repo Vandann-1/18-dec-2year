@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { REASON_MILESTONES } from "@/data/reasons";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface MilestoneScreenProps {
   milestoneNumber: number;
@@ -40,13 +41,18 @@ export function MilestoneScreen({
         {info.title}
       </h2>
 
-      <p className="mt-4 text-base sm:text-lg text-[#F7DDE5] leading-relaxed">
-        {info.subtitle}
-      </p>
+      <TypewriterText
+        text={info.subtitle}
+        speedMs={20}
+        className="mt-4 text-base sm:text-lg text-[#F7DDE5] leading-relaxed"
+      />
 
-      <p className="mt-3 font-handwriting text-2xl sm:text-3xl text-[#D6B77A]">
-        “{info.note}”
-      </p>
+      <TypewriterText
+        text={`“${info.note}”`}
+        speedMs={22}
+        delayMs={700}
+        className="mt-3 font-handwriting text-2xl sm:text-3xl text-[#D6B77A]"
+      />
 
       <button
         type="button"

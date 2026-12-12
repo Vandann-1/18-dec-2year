@@ -25,7 +25,7 @@ export const CHAPTERS: ChapterMeta[] = [
     accentTone: "cream",
     featuredAssetId: "rose-proposal",
     summary:
-      "Pehli baaton se lekar aaj tak ke do saal — woh chhoti yaadein, hasi aur humara safar.",
+      "Pehli baaton se lekar aaj tak ke do saal, woh chhoti yaadein, hasi aur humara safar.",
   },
   {
     number: 3,
@@ -38,7 +38,7 @@ export const CHAPTERS: ChapterMeta[] = [
     accentTone: "rose",
     featuredAssetId: "listen-to-me-watercolor",
     summary:
-      "Ek sachcha Hinglish khat — jab mujhe samajh aaya ki sunna aur mehsoos karna kitna alag hota hai.",
+      "Ek sachcha Hinglish khat, jab mujhe samajh aaya ki sunna aur mehsoos karna kitna alag hota hai.",
   },
   {
     number: 4,
@@ -77,7 +77,7 @@ export const CHAPTERS: ChapterMeta[] = [
     accentTone: "rose",
     featuredAssetId: "sorry-hug-pout",
     summary:
-      "Tera gussa, teri narazgi, teri har daant — aur ye ehsaas ki sirf sunna nahi, samajhna zaroori tha.",
+      "Tera gussa, teri narazgi, teri har daant, aur ye ehsaas ki sirf sunna nahi, samajhna zaroori tha.",
   },
   {
     number: 7,
@@ -90,7 +90,7 @@ export const CHAPTERS: ChapterMeta[] = [
     accentTone: "cream",
     featuredAssetId: "folded-hands-apology",
     summary:
-      "Respect, trust, emotional security, patience aur consistency — jo har din tumhara haq tha.",
+      "Respect, trust, emotional security, patience aur consistency, jo har din tumhara haq tha.",
   },
   {
     number: 8,
@@ -103,7 +103,7 @@ export const CHAPTERS: ChapterMeta[] = [
     accentTone: "gold",
     featuredAssetId: "heart-offering",
     summary:
-      "Aath realistic commitments — koi bade daave nahi, sirf behaviour badalne ki roz ki zimmedari.",
+      "Aath realistic commitments, koi bade daave nahi, sirf behaviour badalne ki roz ki zimmedari.",
   },
   {
     number: 9,
@@ -123,13 +123,13 @@ export const CHAPTERS: ChapterMeta[] = [
     slug: "one-apology-without-excuses",
     title: "One Apology Without Excuses",
     shortTitle: "Without Excuses",
-    subtitle: "Koi shart nahi, koi pressure nahi — bas dil se maafi",
+    subtitle: "Koi shart nahi, koi pressure nahi, bas dil se maafi",
     emotionalStage: "MY RESPONSIBILITY",
     readingTime: "6 min read",
     accentTone: "cream",
     featuredAssetId: "listen-to-me-watercolor",
     summary:
-      "Is kitaab ka sabse sachcha khat — bina kisi shart, bina kisi blame, aur bina kisi demand ke.",
+      "Is kitaab ka sabse sachcha khat, bina kisi shart, bina kisi blame, aur bina kisi demand ke.",
   },
   {
     number: 11,
@@ -142,7 +142,7 @@ export const CHAPTERS: ChapterMeta[] = [
     accentTone: "rose",
     featuredAssetId: "late-night-intezaar-video",
     summary:
-      "Paanch alag-alag envelopes — jab gussa ho, yaad aaye, low lage, reassurance chahiye ho ya humein yaad karna ho.",
+      "Paanch alag-alag envelopes, jab gussa ho, yaad aaye, low lage, reassurance chahiye ho ya humein yaad karna ho.",
   },
   {
     number: 12,
@@ -168,7 +168,7 @@ export const CHAPTERS: ChapterMeta[] = [
     accentTone: "gold",
     featuredAssetId: "heart-offering",
     summary:
-      "Do saal, hazaar ehsaas, aur ek aakhiri khat — pyaar, shukriya aur izzat ke saath.",
+      "Do saal, hazaar ehsaas, aur ek aakhiri khat, pyaar, shukriya aur izzat ke saath.",
   },
 ];
 

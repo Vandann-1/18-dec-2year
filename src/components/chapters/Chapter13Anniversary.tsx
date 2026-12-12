@@ -14,6 +14,7 @@ import { FloatingPetals } from "@/components/animations/FloatingPetals";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { BotanicalDivider } from "@/components/shared/BotanicalDivider";
 import { WaxSeal } from "@/components/shared/WaxSeal";
+import { AutoTypedLetter, TypewriterText } from "@/components/animations/TypewriterText";
 
 export function Chapter13Anniversary() {
   const heartOffering = getAsset("heart-offering");
@@ -44,20 +45,18 @@ export function Chapter13Anniversary() {
             </motion.div>
 
             <span className="inline-block border border-[#D6B77A]/60 px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.28em] text-[#D6B77A] mb-6">
-              18 December 2024 — 18 December 2026
+              18 December 2024, 18 December 2026
             </span>
 
             <h2 className="font-editorial text-4xl sm:text-6xl font-semibold text-[#FFF9F5] gold-glow-text tracking-wide mb-5">
               HAPPY 2 YEARS, MUSKAAN
             </h2>
 
-            <p className="font-editorial italic text-xl sm:text-3xl text-[#F7DDE5] leading-relaxed">
-              Two years of memories
-              <br />
-              A thousand feelings
-              <br />
-              And a story that will always be special to me.
-            </p>
+            <TypewriterText
+              text={"Two years of memories\nA thousand feelings\nAnd a story that will always be special to me."}
+              speedMs={20}
+              className="font-editorial italic text-xl sm:text-3xl text-[#F7DDE5] leading-relaxed"
+            />
           </div>
         </section>
       </ScrollReveal>
@@ -123,7 +122,7 @@ export function Chapter13Anniversary() {
               One Final Letter For You
             </h3>
             <p className="text-sm text-[#F7DDE5]/80 max-w-md mx-auto mb-4">
-              Bina kisi expectation ya pressure ke — bas do saalon ke naam aakhiri shabd.
+              Bina kisi expectation ya pressure ke, bas do saalon ke naam aakhiri shabd.
             </p>
             <WaxSeal
               monogram="2 YRS"
@@ -146,32 +145,20 @@ export function Chapter13Anniversary() {
               <Heart className="w-5 h-5 text-[#D88C9A] fill-[#F7DDE5]" />
             </div>
 
-            <div className="space-y-5 text-base sm:text-[17px] leading-[1.9] text-[#30232B]">
-              {CHAPTER_13_CLOSING.anniversaryLetter.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-
-            <BotanicalDivider />
-
-            <div className="space-y-5 text-base sm:text-[18px] leading-[1.9] text-[#571F35] font-medium">
-              {CHAPTER_13_CLOSING.closingMessage.map((line, idx) => {
-                const isLast =
-                  idx === CHAPTER_13_CLOSING.closingMessage.length - 1;
-                return (
-                  <p
-                    key={idx}
-                    className={
-                      isLast
-                        ? "font-handwriting text-4xl text-[#571F35] whitespace-pre-line pt-4"
-                        : ""
-                    }
-                  >
-                    {line}
-                  </p>
-                );
-              })}
-            </div>
+            <AutoTypedLetter
+              paragraphs={[
+                ...CHAPTER_13_CLOSING.anniversaryLetter,
+                ...CHAPTER_13_CLOSING.closingMessage.slice(0, -1),
+              ]}
+              speedMs={11}
+              paragraphClassName="text-base sm:text-[17px] leading-[1.9] text-[#30232B]"
+              signature={
+                CHAPTER_13_CLOSING.closingMessage[
+                  CHAPTER_13_CLOSING.closingMessage.length - 1
+                ]
+              }
+              signatureClassName="mt-6 pt-5 border-t border-[#D88C9A]/30 font-handwriting text-4xl text-[#571F35] whitespace-pre-line"
+            />
 
             <div className="mt-10 pt-6 border-t border-[#D88C9A]/30 flex flex-wrap items-center justify-between gap-4">
               <Link

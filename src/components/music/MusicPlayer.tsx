@@ -47,8 +47,8 @@ export function MusicPlayer() {
             {musicDisabled
               ? "Audio Off"
               : isMusicPlaying
-                ? "Intezaar Tera"
-                : "Music"}
+                ? "Our Song"
+                : "Play Song"}
           </span>
         </button>
 
@@ -82,7 +82,7 @@ export function MusicPlayer() {
             </button>
           </div>
           <p className="text-xs text-[#F7DDE5]/75 mb-3">
-            Romantic track plays only when you press play.
+            Background song starts automatically and can be paused or muted anytime.
           </p>
 
           <label className="block text-[11px] text-[#FFF1DC]/80 mb-1">

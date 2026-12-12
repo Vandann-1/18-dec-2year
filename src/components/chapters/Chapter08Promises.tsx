@@ -10,6 +10,7 @@ import { playSoftChime } from "@/lib/soundEffects";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { HandwrittenNote } from "@/components/shared/HandwrittenNote";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 export function Chapter08Promises() {
   const [flippedIds, setFlippedIds] = useState<string[]>(["p1"]);
@@ -31,7 +32,11 @@ export function Chapter08Promises() {
           tilt="none"
           className="max-w-2xl mx-auto text-center"
         >
-          “Me perfect banne ka promise nahi kar raha. Me apne behaviour ko better banane ki responsibility le raha hu — aur ye sirf lafz nahi, roz ke actions se dikhana hai.”
+          <TypewriterText
+            as="span"
+            speedMs={18}
+            text="“Me perfect banne ka promise nahi kar raha. Me apne behaviour ko better banane ki responsibility le raha hu, aur ye sirf lafz nahi, roz ke actions se dikhana hai.”"
+          />
         </HandwrittenNote>
       </ScrollReveal>
 
@@ -102,7 +107,7 @@ export function Chapter08Promises() {
                       </div>
 
                       <p className="font-handwriting text-xl text-[#D6B77A]">
-                        — Commitment #{promise.number}
+                        Commitment #{promise.number}
                       </p>
                     </div>
 

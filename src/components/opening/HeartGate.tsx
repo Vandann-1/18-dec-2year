@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { KeyRound, Sparkles, Unlock } from "lucide-react";
 import { useExperience } from "@/context/ExperienceContext";
 import { playSoftChime } from "@/lib/soundEffects";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface HeartGateProps {
   onEnter: () => void;
@@ -55,18 +56,21 @@ export function HeartGate({
         }`}
       />
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {!unlocked ? (
           <motion.div
             key="locked-stage"
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 1, scale: 1 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.08 }}
-            transition={{ duration: 0.55 }}
+            exit={{ opacity: 0, scale: 1.06 }}
+            transition={{ duration: 0.45 }}
             className="relative z-10 flex flex-col items-center"
           >
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[#D6B77A] mb-6">
-              Drag The Golden Key To The Heart — Or Tap To Unlock
+            <span className="inline-block rounded-full border border-[#D6B77A]/40 bg-[#571F35]/60 px-4 py-1 text-[10px] uppercase tracking-[0.28em] text-[#FFF1DC] mb-3">
+              For Muskaan • 18 December 2026
+            </span>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[#D6B77A] mb-6">
+              Drag The Golden Key To The Heart, Or Tap To Unlock
             </p>
 
             {/* 3D Perspective Heart Lock */}
@@ -224,13 +228,19 @@ export function HeartGate({
               MUSKAAN
             </h1>
 
-            <p className="mt-3 text-sm sm:text-base uppercase tracking-[0.26em] text-[#F7DDE5]">
-              2 YEARS, 1000 FEELINGS, ONE STORY
-            </p>
+            <TypewriterText
+              text="2 YEARS, 1000 FEELINGS, ONE STORY"
+              speedMs={24}
+              delayMs={200}
+              className="mt-3 text-sm sm:text-base uppercase tracking-[0.26em] text-[#F7DDE5]"
+            />
 
-            <p className="mt-4 font-handwriting text-3xl text-[#D6B77A]">
-              A little universe created by Vandan.
-            </p>
+            <TypewriterText
+              text="A little universe created by Vandan."
+              speedMs={26}
+              delayMs={950}
+              className="mt-4 font-handwriting text-3xl text-[#D6B77A]"
+            />
 
             <motion.button
               type="button"

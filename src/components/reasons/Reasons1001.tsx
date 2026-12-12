@@ -25,6 +25,7 @@ import { playSoftChime } from "@/lib/soundEffects";
 import { ReasonSlide } from "@/components/reasons/ReasonSlide";
 import { MilestoneScreen } from "@/components/reasons/MilestoneScreen";
 import { FinalReason1001 } from "@/components/reasons/FinalReason1001";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 type ViewMode = "intro" | "slide" | "explore" | "favourites";
 
@@ -281,7 +282,7 @@ export function Reasons1001() {
                 <strong className="text-[#FFF9F5]">
                   {validation.totalSupplied} of {validation.targetTotal}
                 </strong>{" "}
-                reasons supplied ({validation.missingCount} missing IDs: #61 and #851–#900; {validation.duplicateTexts.length} duplicate lines flagged).
+                reasons supplied ({validation.missingCount} missing IDs: #61 and #851 to #900; {validation.duplicateTexts.length} duplicate lines flagged).
               </span>
             </div>
             <span className="text-[11px] text-[#D6B77A]">
@@ -293,9 +294,9 @@ export function Reasons1001() {
         {/* INTRO VIEW */}
         {mode === "intro" && (
           <motion.section
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
+            transition={{ duration: 0.5 }}
             className="glass-romantic rounded-[2rem] p-8 sm:p-14 text-center relative overflow-hidden"
           >
             <motion.div
@@ -315,15 +316,14 @@ export function Reasons1001() {
             </h1>
 
             <p className="mt-3 text-sm sm:text-base uppercase tracking-[0.22em] text-[#F7DDE5]">
-              1001 little reasons, one very special girl — Muskaan.
+              1001 little reasons, one very special girl, Muskaan.
             </p>
 
-            <div className="mt-8 max-w-md mx-auto space-y-1.5 font-handwriting text-2xl sm:text-3xl text-[#FFF1DC] leading-snug">
-              <p>Har reason ek chhoti si baat hai</p>
-              <p>har baat ke peeche ek feeling hai</p>
-              <p>aur in sabke beech ek naam hai</p>
-              <p className="text-[#D6B77A] text-3xl sm:text-4xl pt-1">Muskaan.</p>
-            </div>
+            <TypewriterText
+              text={"Har reason ek chhoti si baat hai\nhar baat ke peeche ek feeling hai\naur in sabke beech ek naam hai\nMuskaan."}
+              speedMs={24}
+              className="mt-8 max-w-md mx-auto font-handwriting text-2xl sm:text-3xl text-[#FFF1DC] leading-relaxed"
+            />
 
             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
@@ -483,7 +483,7 @@ export function Reasons1001() {
               <div className="glass-romantic rounded-2xl p-12 text-center">
                 <p className="text-sm text-[#F7DDE5]/80">
                   {mode === "favourites"
-                    ? "You haven't favourited any reasons yet — tap the heart on any slide!"
+                    ? "You haven't favourited any reasons yet, tap the heart on any slide!"
                     : "No reasons match that search."}
                 </p>
               </div>

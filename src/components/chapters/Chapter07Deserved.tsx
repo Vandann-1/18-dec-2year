@@ -7,13 +7,14 @@ import { getAsset } from "@/data/assets";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { HiddenStar } from "@/components/shared/HiddenStar";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 const EXTRA_SPACE_PILLAR = {
   id: "space-independence",
   title: "Space & Independence",
   subtitle: "Teri apni azaadi aur apni pehchaan",
   paragraphs: [
-    "Pyaar ka matlab kisi ko apni insecurity ke hisaab se bandhna nahi hota. Tu ek azaad, khoobsurat soch wali insaan hai — aur tujhe hamesha apni space, apne friends, apne dreams aur apne decisions ki poori azaadi milni chahiye.",
+    "Pyaar ka matlab kisi ko apni insecurity ke hisaab se bandhna nahi hota. Tu ek azaad, khoobsurat soch wali insaan hai, aur tujhe hamesha apni space, apne friends, apne dreams aur apne decisions ki poori azaadi milni chahiye.",
     "Kisi bhi insaan ko rishte mein suffocated nahi, balki aur zyada confident aur free mehsoos karna chahiye.",
   ],
   reflectionNote: "Saccha pyaar hamesha space aur freedom ka honour karta hai.",
@@ -36,7 +37,7 @@ export function Chapter07Deserved() {
       <div className="flex justify-center">
         <HiddenStar
           label="Tap Hidden Star"
-          secretMessage="Respect, trust, patience aur space — ye koi extra demands nahi thin, ye har din tera basic right tha."
+          secretMessage="Respect, trust, patience aur space, ye koi extra demands nahi thin, ye har din tera basic right tha."
         />
       </div>
 
@@ -107,9 +108,11 @@ export function Chapter07Deserved() {
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#D6B77A]/25">
-              <p className="font-handwriting text-xl text-[#FFF1DC]">
-                “{pillar.reflectionNote}”
-              </p>
+              <TypewriterText
+                text={`“${pillar.reflectionNote}”`}
+                speedMs={20}
+                className="font-handwriting text-xl text-[#FFF1DC]"
+              />
             </div>
           </motion.article>
         ))}
@@ -120,7 +123,7 @@ export function Chapter07Deserved() {
         <div className="max-w-sm mx-auto pt-4">
           <PolaroidCard
             asset={foldedHands}
-            caption="“Ye saari cheezein koi favour nahi thin — ye har din tera haq tha.”"
+            caption="“Ye saari cheezein koi favour nahi thin, ye har din tera haq tha.”"
             tilt="right"
           />
         </div>

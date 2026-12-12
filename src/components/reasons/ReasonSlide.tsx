@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ReasonItem } from "@/data/reasons";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface ReasonSlideProps {
   reason: ReasonItem;
@@ -140,9 +141,12 @@ export function ReasonSlide({
             <span>Tap To Reveal Reason #{paddedId}</span>
           </button>
         ) : (
-          <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#FFF9F5] leading-[1.22] gold-glow-text">
-            “{reason.text}”
-          </h2>
+          <TypewriterText
+            as="h2"
+            text={`“${reason.text}”`}
+            speedMs={20}
+            className="font-editorial text-3xl sm:text-5xl font-semibold text-[#FFF9F5] leading-[1.24] gold-glow-text"
+          />
         )}
       </div>
 

@@ -33,7 +33,7 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
     dateLabel: "Everyday Moments • Cute Chaos",
     title: "Tera Gussa, Meri Overthinking Aur Hasi",
     description:
-      "Har din sirf serious ya filmy nahi hota tha — aadhe time toh hum dono ke beech funny drama chalta rehta tha. Tera muh fulana, mera panic mein romantic banne ki koshish mein comedy kar dena, aur phir dono ka has padna.",
+      "Har din sirf serious ya filmy nahi hota tha, aadhe time toh hum dono ke beech funny drama chalta rehta tha. Tera muh fulana, mera panic mein romantic banne ki koshish mein comedy kar dena, aur phir dono ka has padna.",
     handwrittenNote: "Madam ki court mein Vandan hamesha suspect!",
     assetId: "maff-karde-motti",
   },
@@ -43,7 +43,7 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
     dateLabel: "Shared Smiles • Quiet Comfort",
     title: "Woh Chhoti Chhoti Khas Baatein",
     description:
-      "Kisi badi party ya grand gesture se zyada, woh chhote pal yaad rehte hain — jab tu bina soche muskura deti thi, ya jab kisi chhoti si baat par tera chehra khil uthta tha. Mere liye wohi sabse badi yaadein hain.",
+      "Kisi badi party ya grand gesture se zyada, woh chhote pal yaad rehte hain, jab tu bina soche muskura deti thi, ya jab kisi chhoti si baat par tera chehra khil uthta tha. Mere liye wohi sabse badi yaadein hain.",
     handwrittenNote: "Editable milestone: Add a special date or place we cherish",
     assetId: "sorry-hug-pout",
     isPlaceholder: true,
@@ -55,7 +55,7 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
     title: "Jab Galtiyon Ne Aaina Dikhaya",
     description:
       "In do saalon mein sirf pyaar hi nahi, galtiyan aur misunderstandings bhi aayin. Aur aaj pehli baar me unhe chhupane ya justify karne ke bajaye saaf-saaf dekh pa raha hu ki meri kaunsi baaton ne tujhe hurt kiya.",
-    handwrittenNote: "12:17 AM — samajh aane ki raat",
+    handwrittenNote: "12:17 AM, samajh aane ki raat",
     assetId: "listen-to-me-watercolor",
   },
   {
@@ -64,7 +64,7 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
     dateLabel: "18 December 2026 • 2 Years",
     title: "Do Saal, Ek Safar, Ek Sachcha Dil",
     description:
-      "Aaj 18 December 2026 ko do saal poore hote hain. Chahe beech mein kitne bhi ups and downs aaye ho, ye do saal mere liye hamesha ke liye special rahenge — aur aaj ye kitaab unhi do saalon ke naam hai.",
+      "Aaj 18 December 2026 ko do saal poore hote hain. Chahe beech mein kitne bhi ups and downs aaye ho, ye do saal mere liye hamesha ke liye special rahenge, aur aaj ye kitaab unhi do saalon ke naam hai.",
     handwrittenNote: "2 Years • 1000 Feelings • One Story",
     assetId: "heart-offering",
   },
@@ -75,7 +75,7 @@ export const WHAT_I_WISH_DIFFERENTLY = [
     id: "listen-first",
     title: "Defend karne se pehle tujhe sunna",
     before: "Jab tu hurt hoti thi, me apni side prove karne lag jaata tha ki mera intention galat nahi tha.",
-    after: "Mujhe pehle tera dard samajhna chahiye tha — kyunki jab kisi ko chot lagti hai, tab explanation se pehle empathy zaroori hoti hai.",
+    after: "Mujhe pehle tera dard samajhna chahiye tha, kyunki jab kisi ko chot lagti hai, tab explanation se pehle empathy zaroori hoti hai.",
   },
   {
     id: "calm-reactions",
@@ -87,7 +87,7 @@ export const WHAT_I_WISH_DIFFERENTLY = [
     id: "respect-space",
     title: "Tere emotions aur space ko halka na lena",
     before: "Kai baar jab tu upset hoti thi, maine cheezon ko jaldi sort karne ke chakkar mein teri feelings ko rush kiya.",
-    after: "Har insaan ko apni baat aur apna waqt chahiye hota hai — tujhe bina pressure ke mehsoos karne ki azaadi milni chahiye thi.",
+    after: "Har insaan ko apni baat aur apna waqt chahiye hota hai, tujhe bina pressure ke mehsoos karne ki azaadi milni chahiye thi.",
   },
   {
     id: "consistency",
@@ -103,7 +103,7 @@ export const DESERVED_PILLARS: DeservedPillar[] = [
     title: "Respect",
     subtitle: "Har haal mein, har mood mein",
     paragraphs: [
-      "Muskaan, tu har din is baat ki haqdaar thi ki teri baat, teri pasand aur teri boundaries ko bina kisi sawal ke respect mile. Jab tu kuch kehti hai, toh woh sirf ek random opinion nahi hota — woh tera dil hota hai jo bol raha hota hai.",
+      "Muskaan, tu har din is baat ki haqdaar thi ki teri baat, teri pasand aur teri boundaries ko bina kisi sawal ke respect mile. Jab tu kuch kehti hai, toh woh sirf ek random opinion nahi hota, woh tera dil hota hai jo bol raha hota hai.",
       "Mujhe samajh aaya hai ki pyaar mein izzat kabhi optional nahi hoti. Chahe humari kisi baat par behes hi kyun na ho rahi ho, lafzon ka lehaaz aur saamne wale ki dignity kabhi kam nahi honi chahiye.",
     ],
     reflectionNote: "Izzat sirf achhe dino mein nahi, mushkil dino mein dikhti hai.",
@@ -113,7 +113,7 @@ export const DESERVED_PILLARS: DeservedPillar[] = [
     title: "Trust",
     subtitle: "Shak aur darr se azaad bharosa",
     paragraphs: [
-      "Ek healthy rishte mein bharosa hawa ki tarah hota hai — jab tak woh saaf hai, tab tak saans lena aasaan lagta hai. Meri overthinking aur insecurities kabhi bhi tere bharose par bhaari nahi padni chahiye thin.",
+      "Ek healthy rishte mein bharosa hawa ki tarah hota hai, jab tak woh saaf hai, tab tak saans lena aasaan lagta hai. Meri overthinking aur insecurities kabhi bhi tere bharose par bhaari nahi padni chahiye thin.",
       "Tu ek aisi safe jagah deserve karti hai jahan tujhe har chhoti baat ke liye khud ko prove na karna pade, aur jahan bharosa baaton se nahi balki sukoon se mehsoos ho.",
     ],
     reflectionNote: "Trust maanga nahi jaata, roz apne behaviour se banaya jaata hai.",
@@ -124,7 +124,7 @@ export const DESERVED_PILLARS: DeservedPillar[] = [
     subtitle: "Woh ehsaas ki tu akeli nahi hai",
     paragraphs: [
       "Jab koi apni feelings bataye, toh use ye darr nahi hona chahiye ki uski baat ko galat samjha jaayega ya uska mazaak ban jaayega. Tujhe mere paas woh sukoon milna chahiye tha jahan tu bina soche apna dil halka kar sake.",
-      "Emotional security ka matlab sirf saath rehna nahi hai — iska matlab hai ki saamne wale ko lage ki 'ye mera haath pakad ke rakhega, chahe baat kitni bhi mushkil ho'.",
+      "Emotional security ka matlab sirf saath rehna nahi hai, iska matlab hai ki saamne wale ko lage ki 'ye mera haath pakad ke rakhega, chahe baat kitni bhi mushkil ho'.",
     ],
     reflectionNote: "Tere dil ko safe feel karwana meri zimmedari thi.",
   },
@@ -134,7 +134,7 @@ export const DESERVED_PILLARS: DeservedPillar[] = [
     subtitle: "Bina maange milne wala bharosa",
     paragraphs: [
       "Kuch baatein kehni padti hain, aur kuch baatein bina maange samajh leni chahiye. Jab tu low feel kare ya kisi baat se pareshan ho, toh tujhe reassurance maangne ki zaroorat nahi padni chahiye thi.",
-      "Tujhe ye hamesha pata hona chahiye tha ki tu mere liye kitni zaroori hai — sirf special dino par nahi, balki un aam thake hue dino mein bhi.",
+      "Tujhe ye hamesha pata hona chahiye tha ki tu mere liye kitni zaroori hai, sirf special dino par nahi, balki un aam thake hue dino mein bhi.",
     ],
     reflectionNote: "Ek sachcha 'Me hu na' bahut kuch badal sakta hai.",
   },
@@ -144,7 +144,7 @@ export const DESERVED_PILLARS: DeservedPillar[] = [
     subtitle: "Chup rehne aur bhaagne ke bajaye baat karna",
     paragraphs: [
       "Mushkil waqt mein chup ho jaana ya baat taal dena kabhi solution nahi hota. Tujhe ek aisa partner milna chahiye tha jo uncomfortable baaton se bhaage nahi, balki shaanti se baith kar unhe suljhaaye.",
-      "Sachchi baat kehna, aur sachchi baat sunne ka jigra rakhna — ye dono cheezein tu deserve karti thi.",
+      "Sachchi baat kehna, aur sachchi baat sunne ka jigra rakhna, ye dono cheezein tu deserve karti thi.",
     ],
     reflectionNote: "Silence se zyada zaroori hai sahi tareeke se baat karna.",
   },
@@ -154,7 +154,7 @@ export const DESERVED_PILLARS: DeservedPillar[] = [
     subtitle: "Sirf do din ka josh nahi, roz ka saath",
     paragraphs: [
       "Kisi ko ek din bahut special feel karwana aasaan hota hai, par asli pyaar roz ke chhote efforts mein hota hai. Tu sirf temporary promises ki nahi, balki ek steady aur consistent care ki haqdaar thi.",
-      "Aaj kuch kehna aur kal wahi bhool jaana — ye kisi bhi insaan ka bharosa tod deta hai. Tujhe hamesha ek jaisa sachcha effort milna chahiye tha.",
+      "Aaj kuch kehna aur kal wahi bhool jaana, ye kisi bhi insaan ka bharosa tod deta hai. Tujhe hamesha ek jaisa sachcha effort milna chahiye tha.",
     ],
     reflectionNote: "Consistency hi sabse bada proof hoti hai.",
   },
@@ -173,8 +173,8 @@ export const DESERVED_PILLARS: DeservedPillar[] = [
     title: "Understanding",
     subtitle: "Lafzon ke peeche ka dil padhna",
     paragraphs: [
-      "Sabse zaroori cheez jo tu deserve karti thi woh thi samajh — bina judge kiye, bina defend kiye, sirf ye samajhna ki tere dil par kya guzar rahi hai.",
-      "Teri khamoshi, tera gussa, teri thakan — sab kuch kuch keh raha hota hai. Aur aaj me dil se maanta hu ki tujhe woh understanding har kadam par milni chahiye thi.",
+      "Sabse zaroori cheez jo tu deserve karti thi woh thi samajh, bina judge kiye, bina defend kiye, sirf ye samajhna ki tere dil par kya guzar rahi hai.",
+      "Teri khamoshi, tera gussa, teri thakan, sab kuch kuch keh raha hota hai. Aur aaj me dil se maanta hu ki tujhe woh understanding har kadam par milni chahiye thi.",
     ],
     reflectionNote: "Samajhne wala mile, toh aadha dard wahin kam ho jaata hai.",
   },
@@ -188,7 +188,7 @@ export const PROMISES_LIST: PromiseItem[] = [
     commitment:
       "Jab tu apni koi takleef ya narazgi batayegi, toh me pehle apni safai dene ke bajaye poori baat shaanti se sununga.",
     actionExample:
-      "Koi interruption nahi, koi 'par maine toh aisa nahi socha tha' nahi — pehle sirf tera point of view samajhna.",
+      "Koi interruption nahi, koi 'par maine toh aisa nahi socha tha' nahi, pehle sirf tera point of view samajhna.",
     handwrittenMargin: "Pehle sunna, baad mein bolna.",
   },
   {
@@ -198,7 +198,7 @@ export const PROMISES_LIST: PromiseItem[] = [
     commitment:
       "Kisi bhi fight ya stress ke time gayab hokar tujhe overthink karne ke liye akela nahi chhodunga.",
     actionExample:
-      "Agar mujhe thoda waqt chahiye bhi hoga, toh clearly batakar aunga — bina tujhe hang mein chhode.",
+      "Agar mujhe thoda waqt chahiye bhi hoga, toh clearly batakar aunga, bina tujhe hang mein chhode.",
     handwrittenMargin: "No silent treatment.",
   },
   {
@@ -238,7 +238,7 @@ export const PROMISES_LIST: PromiseItem[] = [
     commitment:
       "Sirf moment ko shaant karne ke liye bade-bade waade nahi karunga, jo bolunga use roz ke behaviour mein dikhaunga.",
     actionExample:
-      "Kam bolna aur zyada karke dikhana — taaki tujhe baar-baar ek hi cheez yaad na dilani pade.",
+      "Kam bolna aur zyada karke dikhana, taaki tujhe baar-baar ek hi cheez yaad na dilani pade.",
     handwrittenMargin: "Actions speak louder.",
   },
   {
@@ -258,7 +258,7 @@ export const PROMISES_LIST: PromiseItem[] = [
     commitment:
       "Jab meri galti hogi, toh ghumane-firane ya blame shift karne ke bajaye seedha accept karunga.",
     actionExample:
-      "'Haan meri galti thi, aur me ispar kaam karunga' — bina ego ke, bina kisi 'lekin' ke.",
+      "'Haan meri galti thi, aur me ispar kaam karunga', bina ego ke, bina kisi 'lekin' ke.",
     handwrittenMargin: "Accountability over ego.",
   },
 ];
@@ -303,7 +303,7 @@ export const LITTLE_THINGS: LittleThingItem[] = [
     id: "lt6",
     category: "joke",
     title: "Alag Universe Ka Logic",
-    detail: "Kabhi-kabhi hum dono ki ladai is baat par hoti hai ki kisne baat zyada pyaar se nahi kahi — aur end mein dono has padte hain.",
+    detail: "Kabhi-kabhi hum dono ki ladai is baat par hoti hai ki kisne baat zyada pyaar se nahi kahi, aur end mein dono has padte hain.",
     note: "100% our logic",
   },
 ];
@@ -311,7 +311,7 @@ export const LITTLE_THINGS: LittleThingItem[] = [
 export const RELATIONSHIP_STATS = [
   {
     value: "2 Years",
-    label: "Dec 18, 2024 – Dec 18, 2026",
+    label: "Dec 18, 2024  to  Dec 18, 2026",
     detail: "Do saal ka safar, seekh aur yaadein",
   },
   {

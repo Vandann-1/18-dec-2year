@@ -20,7 +20,7 @@ export function FunnyMemory({
   autoPlayMuted = false,
   className = "",
 }: FunnyMemoryProps) {
-  const { animationsPaused } = useExperience();
+  const { animationsPaused, pauseMusicForVideo } = useExperience();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -77,6 +77,9 @@ export function FunnyMemory({
     const nextMuted = !video.muted;
     video.muted = nextMuted;
     setIsMuted(nextMuted);
+    if (!nextMuted) {
+      pauseMusicForVideo();
+    }
   };
 
   const replay = () => {

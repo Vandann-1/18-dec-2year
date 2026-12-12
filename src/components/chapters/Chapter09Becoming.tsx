@@ -8,6 +8,7 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { HandwrittenNote } from "@/components/shared/HandwrittenNote";
 import { ConstellationMap } from "@/components/shared/ConstellationMap";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 const TRANSFORMATION_STEPS = [
   {
@@ -47,9 +48,11 @@ export function Chapter09Becoming() {
     <div className="space-y-12">
       <ScrollReveal>
         <div className="glass-romantic rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto">
-          <p className="text-base sm:text-lg leading-[1.85] text-[#FFF9F5]/90">
-            {CHAPTER_9_CONTENT.intro}
-          </p>
+          <TypewriterText
+            text={CHAPTER_9_CONTENT.intro}
+            speedMs={15}
+            className="text-base sm:text-lg leading-[1.9] text-[#FFF9F5]/90"
+          />
         </div>
       </ScrollReveal>
 

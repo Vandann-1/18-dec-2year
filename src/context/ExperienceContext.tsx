@@ -9,6 +9,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { MotionConfig } from "framer-motion";
 import { CHAPTERS } from "@/data/chapters";
 
 interface ExperienceContextValue {
@@ -34,6 +35,7 @@ interface ExperienceContextValue {
   toggleMusicMute: () => void;
   setMusicVolume: (vol: number) => void;
   setMusicDisabled: (disabled: boolean) => void;
+  pauseMusicForVideo: () => void;
   toggleSfx: () => void;
   progressPercent: number;
 }
@@ -55,6 +57,7 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
   const [musicDisabled, setMusicDisabledState] = useState(false);
   const [sfxEnabled, setSfxEnabled] = useState(true);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userPausedRef = useRef<boolean>(false);
 
   useEffect(() => {
     try {
@@ -94,15 +97,52 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
   }, [animationsPaused]);
 
   useEffect(() => {
-    if (!audioRef.current) {
-      const audio = new Audio("/videos/late-night-intezaar.mp4");
-      audio.loop = true;
-      audio.preload = "metadata";
-      audio.volume = musicVolume;
-      audio.muted = isMusicMuted;
-      audioRef.current = audio;
+    let savedDisabled = false;
+    let savedPaused = false;
+    try {
+      savedDisabled = localStorage.getItem("muskaan-music-disabled") === "true";
+      savedPaused = localStorage.getItem("muskaan-music-paused") === "true";
+      if (savedDisabled) setMusicDisabledState(true);
+      userPausedRef.current = savedPaused;
+    } catch {
+      // Ignore storage errors
     }
+
+    const audio = new Audio("/audio/muskaan-song.mp3");
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = musicVolume;
+    audio.muted = isMusicMuted || savedDisabled;
+    audioRef.current = audio;
+
+    const tryPlay = () => {
+      if (savedDisabled || userPausedRef.current || !audioRef.current) return;
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsMusicPlaying(true);
+          window.removeEventListener("pointerdown", onFirstInteract);
+          window.removeEventListener("keydown", onFirstInteract);
+        })
+        .catch(() => {
+          setIsMusicPlaying(false);
+        });
+    };
+
+    const onFirstInteract = () => {
+      tryPlay();
+    };
+
+    // Attempt auto-start immediately, and fallback to first interaction if browser blocks autoplay
+    if (!savedDisabled && !savedPaused) {
+      tryPlay();
+      window.addEventListener("pointerdown", onFirstInteract, { passive: true });
+      window.addEventListener("keydown", onFirstInteract, { passive: true });
+    }
+
     return () => {
+      window.removeEventListener("pointerdown", onFirstInteract);
+      window.removeEventListener("keydown", onFirstInteract);
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -127,13 +167,33 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
     if (isMusicPlaying) {
       audio.pause();
       setIsMusicPlaying(false);
+      userPausedRef.current = true;
+      try {
+        localStorage.setItem("muskaan-music-paused", "true");
+      } catch {
+        // Ignore
+      }
     } else {
+      userPausedRef.current = false;
+      try {
+        localStorage.setItem("muskaan-music-paused", "false");
+      } catch {
+        // Ignore
+      }
       audio
         .play()
         .then(() => setIsMusicPlaying(true))
         .catch(() => setIsMusicPlaying(false));
     }
   }, [isMusicPlaying, musicDisabled]);
+
+  const pauseMusicForVideo = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio && !audio.paused) {
+      audio.pause();
+      setIsMusicPlaying(false);
+    }
+  }, []);
 
   const toggleMusicMute = useCallback(() => {
     setIsMusicMuted((prev) => !prev);
@@ -145,6 +205,11 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
 
   const setMusicDisabled = useCallback((disabled: boolean) => {
     setMusicDisabledState(disabled);
+    try {
+      localStorage.setItem("muskaan-music-disabled", String(disabled));
+    } catch {
+      // Ignore
+    }
     if (disabled && audioRef.current) {
       audioRef.current.pause();
       setIsMusicPlaying(false);
@@ -231,6 +296,7 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
       toggleMusicMute,
       setMusicVolume,
       setMusicDisabled,
+      pauseMusicForVideo,
       toggleSfx,
       progressPercent,
     }),
@@ -254,6 +320,7 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
       toggleMusicMute,
       setMusicVolume,
       setMusicDisabled,
+      pauseMusicForVideo,
       toggleSfx,
       progressPercent,
     ]
@@ -261,7 +328,13 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
 
   return (
     <ExperienceContext.Provider value={value}>
-      {children}
+      <MotionConfig
+        reducedMotion={
+          animationsPaused || skipAnimations ? "always" : "user"
+        }
+      >
+        {children}
+      </MotionConfig>
     </ExperienceContext.Provider>
   );
 }

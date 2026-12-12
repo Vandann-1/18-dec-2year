@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Gift, Sparkles } from "lucide-react";
 import { useExperience } from "@/context/ExperienceContext";
 import { playSoftChime } from "@/lib/soundEffects";
+import { AutoTypedLetter } from "@/components/animations/TypewriterText";
 
 export function GiftBox() {
   const [stage, setStage] = useState<"wrapped" | "untying" | "opened">("wrapped");
@@ -103,17 +104,16 @@ export function GiftBox() {
             <p className="font-handwriting text-3xl text-[#571F35] mb-4">
               Sun Muskaan,
             </p>
-            <div className="space-y-4 text-base leading-[1.85] text-[#30232B]">
-              <p>
-                Agar tu yahan tak padhte hue pahunchi hai, toh sabse pehle — dil se thank you. Ye chhota sa secret sirf tere liye hai: jab bhi tu bina kisi tension ke muskuraati hai, tab lagta hai is duniya ki saari thakan chhoti ho jaati hai.
-              </p>
-              <p>
-                Chahe kal humara safar kisi bhi mod par jaaye, meri dua hamesha yahi rahegi ki teri zindagi mein sukoon, izzat, aur woh saari khushiyan rahein jinki tu haqdaar hai.
-              </p>
-            </div>
-            <p className="mt-6 font-handwriting text-3xl text-[#571F35]">
-              — Always cheering for your smile, Vandan
-            </p>
+            <AutoTypedLetter
+              paragraphs={[
+                "Agar tu yahan tak padhte hue pahunchi hai, toh sabse pehle, dil se thank you.\nYe chhota sa secret sirf tere liye hai: jab bhi tu bina kisi tension ke muskuraati hai, tab lagta hai is duniya ki saari thakan chhoti ho jaati hai.",
+                "Chahe kal humara safar kisi bhi mod par jaaye, meri dua hamesha yahi rahegi ki teri zindagi mein sukoon, izzat, aur woh saari khushiyan rahein jinki tu haqdaar hai.",
+              ]}
+              speedMs={12}
+              paragraphClassName="text-base leading-[1.9] text-[#30232B]"
+              signature="Always cheering for your smile, Vandan"
+              signatureClassName="mt-6 font-handwriting text-3xl text-[#571F35]"
+            />
           </motion.div>
         )}
       </AnimatePresence>

@@ -19,6 +19,7 @@ import { BotanicalDivider } from "@/components/shared/BotanicalDivider";
 import { GiftBox } from "@/components/shared/GiftBox";
 import { InteractiveRose } from "@/components/shared/InteractiveRose";
 import { HiddenStar } from "@/components/shared/HiddenStar";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 const GALLERY_IMAGES = MEDIA_ASSETS.filter((a) => a.kind === "image");
 
@@ -30,7 +31,7 @@ const FUNNY_MEMORIES_SHOWCASE = [
   },
   {
     assetId: "late-night-intezaar-video",
-    caption: "12:17 AM — Jab raat ko sirf tera khayal aur ye gaana chalta hai.",
+    caption: "12:17 AM, Jab raat ko sirf tera khayal aur ye gaana chalta hai.",
     badge: "Late-Night Video",
   },
   {
@@ -93,9 +94,11 @@ export function Chapter12Universe() {
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#FFF9F5]">
               1001 Reasons Why You&apos;re My Favourite Person
             </h2>
-            <p className="text-sm sm:text-base text-[#F7DDE5]/85 leading-relaxed">
-              Har ek reason apne alag glass card mein, swipe &amp; keyboard navigation, favourites, milestones, aur aakhir mein Reason #1001 ka surprise envelope.
-            </p>
+            <TypewriterText
+              text="Har ek reason apne alag glass card mein, swipe & keyboard navigation, favourites, milestones, aur aakhir mein Reason #1001 ka surprise envelope."
+              speedMs={16}
+              className="text-sm sm:text-base text-[#F7DDE5]/85 leading-relaxed"
+            />
           </div>
           <Link
             href="/1001-reasons"
@@ -116,7 +119,7 @@ export function Chapter12Universe() {
         <div className="flex flex-col items-center justify-center gap-4">
           <HiddenStar
             label="Hidden Star • Tap To Discover"
-            secretMessage="Kabhi-kabhi humari silly ladaiyan bhi mujhe sabse zyada yaad aati hain — kyunki unmein bhi humara apna pan tha."
+            secretMessage="Kabhi-kabhi humari silly ladaiyan bhi mujhe sabse zyada yaad aati hain, kyunki unmein bhi humara apna pan tha."
           />
         </div>
       </div>
@@ -233,7 +236,7 @@ export function Chapter12Universe() {
                 </p>
               </div>
               <p className="mt-4 pt-3 border-t border-[#D6B77A]/20 font-handwriting text-xl text-[#FFF1DC]">
-                — {item.note}
+               , {item.note}
               </p>
             </article>
           ))}

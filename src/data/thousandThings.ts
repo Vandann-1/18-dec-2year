@@ -14,7 +14,7 @@ export const THINGS_PAGES: ThingsPage[] = [
     pageNumber: 1,
     title: "The First Spark & Everyday Magic",
     subtitle: "Shuruat ke woh chhote ehsaas jo har din khaas banate hain",
-    rangeLabel: "1 – 150",
+    rangeLabel: "1 to 150",
     startNumber: 1,
     endNumber: 150,
   },
@@ -22,7 +22,7 @@ export const THINGS_PAGES: ThingsPage[] = [
     pageNumber: 2,
     title: "Your Smile, Drama & Cute Chaos",
     subtitle: "Woh saari hasi, teasing aur pyaari si nok-jhok",
-    rangeLabel: "151 – 300",
+    rangeLabel: "151 to 300",
     startNumber: 151,
     endNumber: 300,
   },
@@ -30,7 +30,7 @@ export const THINGS_PAGES: ThingsPage[] = [
     pageNumber: 3,
     title: "Adventures, Calls & Late-Night Thoughts",
     subtitle: "Imaginary road trips se lekar screen par aane wale messages tak",
-    rangeLabel: "301 – 450",
+    rangeLabel: "301 to 450",
     startNumber: 301,
     endNumber: 450,
   },
@@ -38,7 +38,7 @@ export const THINGS_PAGES: ThingsPage[] = [
     pageNumber: 4,
     title: "The Details I Adore & Poetry",
     subtitle: "Har chhoti aadat jo tujhe bina koshish ke special banati hai",
-    rangeLabel: "451 – 600",
+    rangeLabel: "451 to 600",
     startNumber: 451,
     endNumber: 600,
   },
@@ -46,7 +46,7 @@ export const THINGS_PAGES: ThingsPage[] = [
     pageNumber: 5,
     title: "Quiet Evenings & Honest Lessons",
     subtitle: "Sukoon, samajh aur behtar banne ki woh har wajah",
-    rangeLabel: "601 – 750",
+    rangeLabel: "601 to 750",
     startNumber: 601,
     endNumber: 750,
   },
@@ -54,15 +54,15 @@ export const THINGS_PAGES: ThingsPage[] = [
     pageNumber: 6,
     title: "Laughter, Friendship & Who You Are",
     subtitle: "Dosti, masti, aur teri apni khoobsurat pehchaan",
-    rangeLabel: "751 – 900",
+    rangeLabel: "751 to 900",
     startNumber: 751,
     endNumber: 900,
   },
   {
     pageNumber: 7,
-    title: "Always Wishing You Joy — And #1001",
+    title: "Always Wishing You Joy, And #1001",
     subtitle: "901 se 1000 tak ki kadar, aur aakhir mein dil se maafi",
-    rangeLabel: "901 – 1001",
+    rangeLabel: "901 to 1001",
     startNumber: 901,
     endNumber: 1001,
   },
@@ -1086,7 +1086,7 @@ const RAW_LINES_1_TO_1000: string[] = [
   "You're one of the most special people life introduced me to.",
 ];
 
-export const FINAL_1001_APOLOGY_PARAGRAPH = `1001. And finally, Muskaan — after writing 1000 things you mean to me, the 1001st thing is the most honest truth in my heart: I am deeply, genuinely sorry. In do saalon mein jitni baar bhi meri nadani, meri overthinking, meri galat reactions ya meri na-samjhi ki wajah se tumhe dard hua, jitni baar tumne chupchap apna dil bhaari kiya ya mujhe samjhate-samjhate thak gayi — us har ek pal ke liye me dil se maafi maangta hu. Koi bahana nahi, koi blame nahi, aur tumpar kisi tarah ka pressure nahi. Tum mere liye hamesha ek bahut hi keemti aur special insaan rahi ho, aur tumhara dil hamesha pyaar, sabr aur izzat deserve karta hai. Me aaj tumse sirf maafi keh kar baat khatam nahi kar raha — me khud ko behtar banane ki poori zimmedari le raha hu. Chahe tum jo bhi faisla lo, meri izzat, meri dua aur mera sachcha 'I am sorry' hamesha tumhare saath rahega.`;
+export const FINAL_1001_APOLOGY_PARAGRAPH = `1001. And finally, Muskaan, after writing 1000 things you mean to me, the 1001st thing is the most honest truth in my heart: I am deeply, genuinely sorry. In do saalon mein jitni baar bhi meri nadani, meri overthinking, meri galat reactions ya meri na-samjhi ki wajah se tumhe dard hua, jitni baar tumne chupchap apna dil bhaari kiya ya mujhe samjhate-samjhate thak gayi, us har ek pal ke liye me dil se maafi maangta hu. Koi bahana nahi, koi blame nahi, aur tumpar kisi tarah ka pressure nahi. Tum mere liye hamesha ek bahut hi keemti aur special insaan rahi ho, aur tumhara dil hamesha pyaar, sabr aur izzat deserve karta hai. Me aaj tumse sirf maafi keh kar baat khatam nahi kar raha, me khud ko behtar banane ki poori zimmedari le raha hu. Chahe tum jo bhi faisla lo, meri izzat, meri dua aur mera sachcha 'I am sorry' hamesha tumhare saath rahega.`;
 
 export const ALL_1001_THINGS: ThingYouAre[] = [
   ...RAW_LINES_1_TO_1000.map((text, index) => ({

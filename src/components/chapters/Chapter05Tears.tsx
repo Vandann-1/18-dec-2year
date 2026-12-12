@@ -10,6 +10,7 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { HandwrittenNote } from "@/components/shared/HandwrittenNote";
 import { FunnyMemory } from "@/components/videos/FunnyMemory";
 import { WaxSeal } from "@/components/shared/WaxSeal";
+import { AutoTypedLetter, TypewriterText } from "@/components/animations/TypewriterText";
 
 export function Chapter05Tears() {
   const { animationsPaused, skipAnimations, sfxEnabled } = useExperience();
@@ -38,9 +39,12 @@ export function Chapter05Tears() {
             <span className="inline-block text-[10px] uppercase tracking-[0.28em] text-[#D6B77A] mb-4">
               Unspoken Pain • Realization
             </span>
-            <blockquote className="font-editorial italic text-2xl sm:text-4xl leading-[1.4] text-[#FFF1DC] gold-glow-text">
-              “{CHAPTER_5_CONTENT.quote}”
-            </blockquote>
+            <TypewriterText
+              as="blockquote"
+              text={`“${CHAPTER_5_CONTENT.quote}”`}
+              speedMs={18}
+              className="font-editorial italic text-2xl sm:text-4xl leading-[1.45] text-[#FFF1DC] gold-glow-text"
+            />
           </div>
         </div>
       </ScrollReveal>
@@ -64,7 +68,7 @@ export function Chapter05Tears() {
                   The Tears I Didn&apos;t Understand
                 </h2>
                 <p className="text-sm sm:text-base text-[#F7DDE5]/80 max-w-md mx-auto mb-4">
-                  Is envelope ke andar ek sincere khat hai — bina kisi drama ke, sirf woh ehsaas jo mujhe pehle samajh aana chahiye tha.
+                  Is envelope ke andar ek sincere khat hai, bina kisi drama ke, sirf woh ehsaas jo mujhe pehle samajh aana chahiye tha.
                 </p>
 
                 <WaxSeal
@@ -98,20 +102,13 @@ export function Chapter05Tears() {
                   Muskaan,
                 </p>
 
-                {CHAPTER_5_CONTENT.paragraphs.map((para, idx) => (
-                  <motion.p
-                    key={idx}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.1 }}
-                  >
-                    {para}
-                  </motion.p>
-                ))}
-
-                <p className="pt-4 font-handwriting text-3xl text-[#571F35]">
-                  — Vandan
-                </p>
+                <AutoTypedLetter
+                  paragraphs={CHAPTER_5_CONTENT.paragraphs}
+                  speedMs={11}
+                  paragraphClassName="text-base sm:text-[17px] leading-[1.9] text-[#30232B]"
+                  signature="Vandan"
+                  signatureClassName="pt-4 font-handwriting text-3xl text-[#571F35]"
+                />
               </motion.article>
             )}
           </AnimatePresence>
@@ -121,7 +118,7 @@ export function Chapter05Tears() {
           <FunnyMemory
             asset={lateNightVideo}
             badge="Late-Night Reflection"
-            caption="12:17 AM — Jab poori duniya so jaati hai, tab sirf tera intezaar aur apni galtiyon ka ehsaas jaagta hai."
+            caption="12:17 AM, Jab poori duniya so jaati hai, tab sirf tera intezaar aur apni galtiyon ka ehsaas jaagta hai."
             autoPlayMuted={true}
           />
           <HandwrittenNote stamp="12:17 AM" tilt="left">

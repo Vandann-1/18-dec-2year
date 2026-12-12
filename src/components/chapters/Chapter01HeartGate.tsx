@@ -20,7 +20,7 @@ export function Chapter01HeartGate() {
       <div className="flex justify-center">
         <HiddenStar
           label="Hidden Star • Tap To Read"
-          secretMessage="Koi pressure nahi hai Muskaan — har chapter tumhare sukoon aur tumhari pace ke hisaab se bana hai."
+          secretMessage="Koi pressure nahi hai Muskaan, har chapter tumhare sukoon aur tumhari pace ke hisaab se bana hai."
         />
       </div>
     </div>

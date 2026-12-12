@@ -13,6 +13,7 @@ import { HandwrittenNote } from "@/components/shared/HandwrittenNote";
 import { BotanicalDivider } from "@/components/shared/BotanicalDivider";
 import { FunnyMemory } from "@/components/videos/FunnyMemory";
 import { InteractiveRose } from "@/components/shared/InteractiveRose";
+import { AutoTypedLetter } from "@/components/animations/TypewriterText";
 
 const GARDEN_IMAGES = MEDIA_ASSETS.filter((a) => a.kind === "image");
 
@@ -40,16 +41,16 @@ export function Chapter02Timeline() {
       <ScrollReveal>
         <div className="glass-romantic rounded-3xl p-6 sm:p-10">
           <p className="text-xs uppercase tracking-[0.26em] text-[#D6B77A] font-semibold mb-3">
-            18 December 2024 — 18 December 2026 • Memory Garden
+            18 December 2024 to 18 December 2026 • Memory Garden
           </p>
-          <div className="space-y-4 text-base sm:text-lg leading-[1.85] text-[#FFF9F5]/90">
-            <p>
-              Do saal sunne mein sirf ek number lagta hai, Muskaan — lekin jab peeche mud kar dekhta hu toh ismein hazaar baatein, an-ginat raatein, chhoti-chhoti khushiyan, aur hum dono ke badalne ki poori kahani dikhti hai.
-            </p>
-            <p>
-              Pehli baar jab humari baatein lambi hone lagi thin, tab kisi ko pata nahi tha ki ek aam si pehchaan dil ke itne kareeb aa jaayegi. Ye Memory Garden unhi yaadon ka ek chhota sa bagicha hai — click karke har photo aur album page dekh sakti ho.
-            </p>
-          </div>
+          <AutoTypedLetter
+            paragraphs={[
+              "Do saal sunne mein sirf ek number lagta hai, Muskaan.\nLekin jab peeche mud kar dekhta hu toh ismein hazaar baatein, an-ginat raatein, chhoti-chhoti khushiyan, aur hum dono ke badalne ki poori kahani dikhti hai.",
+              "Pehli baar jab humari baatein lambi hone lagi thin, tab kisi ko pata nahi tha ki ek aam si pehchaan dil ke itne kareeb aa jaayegi.\nYe Memory Garden unhi yaadon ka ek chhota sa bagicha hai. Click karke har photo aur album page dekh sakti ho.",
+            ]}
+            speedMs={13}
+            paragraphClassName="text-base sm:text-lg leading-[1.9] text-[#FFF9F5]/92"
+          />
         </div>
       </ScrollReveal>
 
@@ -176,7 +177,7 @@ export function Chapter02Timeline() {
             hiddenNote="Chahe waqt kitna bhi aage badh jaaye, woh pehle din wali warmth mere dil mein hamesha mehfooz rahegi."
           />
           <HandwrittenNote stamp="Two Years" tilt="left">
-            “Har chhote pal, har random hasi, aur har mushkil seekh ke saath — ye do saal sirf time nahi the, ye humari kahani thi.”
+            “Har chhote pal, har random hasi, aur har mushkil seekh ke saath, ye do saal sirf time nahi the, ye humari kahani thi.”
           </HandwrittenNote>
         </div>
       </div>

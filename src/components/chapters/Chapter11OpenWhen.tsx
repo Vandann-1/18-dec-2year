@@ -11,6 +11,7 @@ import { playSoftChime } from "@/lib/soundEffects";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { FunnyMemory } from "@/components/videos/FunnyMemory";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
+import { AutoTypedLetter } from "@/components/animations/TypewriterText";
 
 // Display labels matching Section 6 while preserving complete letter content
 const ENVELOPE_DISPLAY_TITLES: Record<string, string> = {
@@ -61,7 +62,7 @@ export function Chapter11OpenWhen() {
       <ScrollReveal>
         <div className="glass-romantic rounded-3xl p-6 sm:p-8 text-center max-w-2xl mx-auto">
           <p className="text-base sm:text-lg leading-relaxed text-[#FFF9F5]/90">
-            Har din ek jaisa nahi hota, Muskaan. Isliye alag-alag moments ke liye ye paanch secret envelopes banaye hain. Jab jaisa mehsoos ho, waisa envelope khol lena — tumhari reading position bhi yaad rakhi jaayegi.
+            Har din ek jaisa nahi hota, Muskaan. Isliye alag-alag moments ke liye ye paanch secret envelopes banaye hain. Jab jaisa mehsoos ho, waisa envelope khol lena, tumhari reading position bhi yaad rakhi jaayegi.
           </p>
         </div>
       </ScrollReveal>
@@ -161,11 +162,11 @@ export function Chapter11OpenWhen() {
                 {activeEnvelope.salutation}
               </p>
 
-              <div className="space-y-4 text-base sm:text-[17px] leading-[1.85] text-[#30232B]">
-                {activeEnvelope.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
+              <AutoTypedLetter
+                paragraphs={activeEnvelope.paragraphs}
+                speedMs={11}
+                paragraphClassName="text-base sm:text-[17px] leading-[1.9] text-[#30232B]"
+              />
 
               {activeEnvelope.assetId && (
                 <div className="my-8">

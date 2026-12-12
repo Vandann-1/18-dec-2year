@@ -7,6 +7,7 @@ import { ChapterMeta } from "@/types";
 import { CHAPTERS } from "@/data/chapters";
 import { useExperience } from "@/context/ExperienceContext";
 import { ChapterFooterNav } from "@/components/navigation/ChapterFooterNav";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface ChapterShellProps {
   chapter: ChapterMeta;
@@ -114,9 +115,11 @@ export function ChapterShell({
               {chapter.title}
             </h1>
 
-            <p className="mt-3 font-handwriting text-2xl sm:text-3xl text-[#F7DDE5]">
-              {chapter.subtitle}
-            </p>
+            <TypewriterText
+              text={chapter.subtitle}
+              speedMs={24}
+              className="mt-3 font-handwriting text-2xl sm:text-3xl text-[#F7DDE5]"
+            />
           </header>
         )}
 
@@ -133,9 +136,9 @@ export function ChapterShell({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 1, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       {content}
     </motion.div>

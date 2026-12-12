@@ -6,9 +6,9 @@ import { FloatingPetals } from "@/components/animations/FloatingPetals";
 import { EnchantedBackdrop } from "@/components/animations/EnchantedBackdrop";
 
 export const metadata: Metadata = {
-  title: "Muskaan — 2 Years, 1000 Feelings, One Story | By Vandan",
+  title: "Muskaan, 2 Years, 1000 Feelings, One Story | By Vandan",
   description:
-    "An interactive digital love universe, keepsake letters, memories, and 1001 reasons dedicated to Muskaan on December 18, 2026 — created by Vandan.",
+    "An interactive digital love universe, keepsake letters, memories, and 1001 reasons dedicated to Muskaan on December 18, 2026, created by Vandan.",
 };
 
 export default function RootLayout({

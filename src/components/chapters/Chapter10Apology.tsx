@@ -11,6 +11,7 @@ import { playSoftChime } from "@/lib/soundEffects";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { WaxSeal } from "@/components/shared/WaxSeal";
+import { AutoTypedLetter } from "@/components/animations/TypewriterText";
 
 export function Chapter10Apology() {
   const watercolorArt = getAsset("listen-to-me-watercolor");
@@ -74,24 +75,15 @@ export function Chapter10Apology() {
               {CHAPTER_10_APOLOGY.salutation}
             </h2>
 
-            <div className="space-y-6 text-base sm:text-[17.5px] leading-[1.92] text-[#30232B]">
-              {CHAPTER_10_APOLOGY.paragraphs.map((para, idx) => (
-                <motion.p
-                  key={idx}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.12 }}
-                >
-                  {para}
-                </motion.p>
-              ))}
-            </div>
+            <AutoTypedLetter
+              paragraphs={CHAPTER_10_APOLOGY.paragraphs}
+              speedMs={10}
+              paragraphClassName="text-base sm:text-[17.5px] leading-[1.92] text-[#30232B]"
+              signature={CHAPTER_10_APOLOGY.signature}
+              signatureClassName="mt-10 pt-6 border-t border-[#D88C9A]/30 font-handwriting text-3xl sm:text-4xl text-[#571F35] whitespace-pre-line leading-snug"
+            />
 
-            <div className="mt-10 pt-6 border-t border-[#D88C9A]/30 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <p className="font-handwriting text-3xl sm:text-4xl text-[#571F35] whitespace-pre-line leading-snug">
-                {CHAPTER_10_APOLOGY.signature}
-              </p>
-
+            <div className="mt-8 flex justify-end">
               <Link
                 href="/1001-reasons"
                 className="inline-flex items-center gap-2 rounded-full bg-[#571F35] text-[#FFF9F5] px-5 py-3 text-xs font-semibold hover:bg-[#3f1425] transition-colors shadow-md"

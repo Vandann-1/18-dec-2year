@@ -981,9 +981,9 @@ export const REASONS: ReasonItem[] = [
 ];
 
 export const FINAL_1001_LETTER_PARAGRAPHS: string[] = [
-  "Muskaan, in sab reasons ke baad sabse sachchi baat yahi hai — tum jaisi ho, waisi kisi aur mein nahi hai. Tumhari hasi, tumhara gussa, tumhara dil se feel karna, aur tumhari har chhoti si baat mujhe hamesha yaad dilati rahi hai ki tum kitni special ho.",
-  "In do saalon mein jitni baar bhi meri nadani, meri overthinking, meri galat reactions ya meri na-samjhi ki wajah se tumhe dard hua, jitni baar tumne chupchap apna dil bhaari kiya ya mujhe samjhate-samjhate thak gayi — us har ek pal ke liye me dil se maafi maangta hu.",
-  "Koi bahana nahi, koi blame nahi, aur tumpar kisi tarah ka pressure nahi. Me aaj sirf lafz nahi de raha — me khud ko behtar banane ki poori zimmedari le raha hu. Chahe tum jo bhi faisla lo, meri izzat, meri dua aur mera sachcha pyaar hamesha tumhare liye gentle aur respectful rahega.",
+  "Muskaan, in sab reasons ke baad sabse sachchi baat yahi hai, tum jaisi ho, waisi kisi aur mein nahi hai. Tumhari hasi, tumhara gussa, tumhara dil se feel karna, aur tumhari har chhoti si baat mujhe hamesha yaad dilati rahi hai ki tum kitni special ho.",
+  "In do saalon mein jitni baar bhi meri nadani, meri overthinking, meri galat reactions ya meri na-samjhi ki wajah se tumhe dard hua, jitni baar tumne chupchap apna dil bhaari kiya ya mujhe samjhate-samjhate thak gayi, us har ek pal ke liye me dil se maafi maangta hu.",
+  "Koi bahana nahi, koi blame nahi, aur tumpar kisi tarah ka pressure nahi. Me aaj sirf lafz nahi de raha, me khud ko behtar banane ki poori zimmedari le raha hu. Chahe tum jo bhi faisla lo, meri izzat, meri dua aur mera sachcha pyaar hamesha tumhare liye gentle aur respectful rahega.",
 ];
 
 export const REASON_MILESTONES: Record<
@@ -992,7 +992,7 @@ export const REASON_MILESTONES: Record<
 > = {
   100: {
     title: "100 Reasons Read",
-    subtitle: "Pehle 100 ehsaas — aur kahani abhi shuru hi hui hai.",
+    subtitle: "Pehle 100 ehsaas, aur kahani abhi shuru hi hui hai.",
     note: "Har ek line mein ek sachchi muskurahat chhupi hai.",
   },
   250: {
@@ -1002,7 +1002,7 @@ export const REASON_MILESTONES: Record<
   },
   500: {
     title: "500 Reasons • Halfway Through",
-    subtitle: "Aadha safar — aur abhi bhi lafz kam lagte hain.",
+    subtitle: "Aadha safar, aur abhi bhi lafz kam lagte hain.",
     note: "Tu jitni special hai, 1001 bhi kam hai.",
   },
   750: {
@@ -1012,7 +1012,7 @@ export const REASON_MILESTONES: Record<
   },
   1000: {
     title: "1000 Reasons Complete",
-    subtitle: "Bas ek aakhiri step bacha hai — Reason #1001.",
+    subtitle: "Bas ek aakhiri step bacha hai, Reason #1001.",
     note: "Dil thaam kar aakhiri envelope kholna, Muskaan.",
   },
 };
