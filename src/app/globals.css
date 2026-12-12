@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-midnight: #2A1023;
+  --color-wine: #571F35;
+  --color-rose: #D88C9A;
+  --color-blush: #F7DDE5;
+  --color-gold: #D6B77A;
+  --color-pearl: #FFF9F5;
+  --color-lavender: #D9C6E9;
+  --color-cream: #FFF1DC;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", "Brush Script MT", cursive;
+}
+
+:root {
+  --midnight: #2A1023;
+  --wine: #571F35;
+  --rose: #D88C9A;
+  --blush: #F7DDE5;
+  --gold: #D6B77A;
+  --pearl: #FFF9F5;
+  --lavender: #D9C6E9;
+  --cream: #FFF1DC;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #2A1023;
+  color: #FFF9F5;
+}
+
+body {
+  background: radial-gradient(circle at 18% 12%, #4a1932 0%, #2A1023 48%, #180814 100%);
+  background-attachment: fixed;
+  color: #FFF9F5;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Enchanted starlit glassmorphism card */
+.glass-romantic {
+  background: linear-gradient(
+    145deg,
+    rgba(87, 31, 53, 0.56) 0%,
+    rgba(42, 16, 35, 0.72) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(214, 183, 122, 0.3);
+  box-shadow:
+    0 24px 60px -15px rgba(10, 2, 8, 0.65),
+    0 0 36px -8px rgba(216, 140, 154, 0.16),
+    inset 0 1px 0 rgba(255, 249, 245, 0.12);
+}
+
+.glass-soft {
+  background: rgba(42, 16, 35, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(214, 183, 122, 0.24);
+}
+
+/* Warm candlelit parchment love-letter paper */
+.letter-paper {
+  background-color: #FFF9F5;
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(255, 241, 220, 0.85), transparent 55%),
+    linear-gradient(to bottom, transparent 31px, rgba(216, 140, 154, 0.16) 32px);
+  background-size: 100% 100%, 100% 32px;
+  color: #30232B;
+  box-shadow:
+    0 28px 70px -18px rgba(0, 0, 0, 0.55),
+    0 0 40px -10px rgba(214, 183, 122, 0.28),
+    inset 0 0 0 1px rgba(214, 183, 122, 0.42);
+}
+
+.cream-card {
+  background: linear-gradient(155deg, #FFF1DC 0%, #FFF9F5 100%);
+  color: #30232B;
+  box-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(214, 183, 122, 0.45);
+}
+
+.polaroid-frame {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF1DC 100%);
+  color: #30232B;
+  padding: 0.75rem 0.75rem 2.15rem 0.75rem;
+  box-shadow:
+    0 24px 50px -14px rgba(0, 0, 0, 0.55),
+    0 0 22px -6px rgba(214, 183, 122, 0.22);
+  border: 1px solid rgba(214, 183, 122, 0.45);
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, #a5385f, #6e1f3d 55%, #3f0e21 100%);
+  box-shadow:
+    0 10px 26px -4px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(214, 183, 122, 0.35),
+    inset 0 2px 5px rgba(255, 241, 220, 0.35),
+    inset 0 -3px 8px rgba(24, 5, 13, 0.55);
+}
+
+.gold-glow-text {
+  text-shadow: 0 0 26px rgba(214, 183, 122, 0.38);
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.font-handwriting {
+  font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive;
+}
+
+/* 3D card flip helpers */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1c0917;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D6B77A, #D88C9A);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F7DDE5;
+}
+
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
