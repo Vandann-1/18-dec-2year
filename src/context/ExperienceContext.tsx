@@ -79,10 +79,6 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
       if (savedSfx === "false") {
         setSfxEnabled(false);
       }
-      const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (mediaQuery.matches) {
-        setAnimationsPaused(true);
-      }
     } catch {
       // Ignore storage errors
     }

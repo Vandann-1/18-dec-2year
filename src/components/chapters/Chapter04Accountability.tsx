@@ -161,9 +161,11 @@ export function Chapter04Accountability() {
                           <p className="text-[10px] uppercase tracking-[0.2em] text-[#D88C9A] font-semibold">
                             What Happened
                           </p>
-                          <p className="mt-1 text-sm leading-relaxed text-[#FFF9F5]/90">
-                            {item.whatHappened}
-                          </p>
+                          <TypewriterText
+                            text={item.whatHappened}
+                            speedMs={12}
+                            className="mt-1 text-sm leading-relaxed text-[#FFF9F5]/90"
+                          />
                         </div>
 
                         <div className="grid grid-cols-1 gap-3 pt-2">
@@ -171,27 +173,36 @@ export function Chapter04Accountability() {
                             <span className="block text-[10px] uppercase tracking-[0.2em] text-[#D88C9A]">
                               Why It Could Have Hurt You
                             </span>
-                            <p className="mt-1 text-xs sm:text-sm text-[#F7DDE5]/90">
-                              {item.whyItHurt}
-                            </p>
+                            <TypewriterText
+                              text={item.whyItHurt}
+                              speedMs={14}
+                              delayMs={350}
+                              className="mt-1 text-xs sm:text-sm text-[#F7DDE5]/90"
+                            />
                           </div>
 
                           <div className="rounded-xl bg-[#1a0815]/65 p-3.5 border border-[#D6B77A]/25">
                             <span className="block text-[10px] uppercase tracking-[0.2em] text-[#D6B77A]">
                               What Vandan Understands Now
                             </span>
-                            <p className="mt-1 text-xs sm:text-sm text-[#FFF1DC]">
-                              {item.understoodNow}
-                            </p>
+                            <TypewriterText
+                              text={item.understoodNow}
+                              speedMs={14}
+                              delayMs={700}
+                              className="mt-1 text-xs sm:text-sm text-[#FFF1DC]"
+                            />
                           </div>
 
                           <div className="rounded-xl bg-[#FFF1DC]/12 p-3.5 border border-[#D6B77A]/45">
                             <span className="block text-[10px] uppercase tracking-[0.2em] text-[#D6B77A]">
                               What Needs To Change
                             </span>
-                            <p className="mt-1 text-xs sm:text-sm text-[#FFF9F5]">
-                              {item.needsToChange}
-                            </p>
+                            <TypewriterText
+                              text={item.needsToChange}
+                              speedMs={14}
+                              delayMs={1000}
+                              className="mt-1 text-xs sm:text-sm text-[#FFF9F5]"
+                            />
                           </div>
                         </div>
                       </div>

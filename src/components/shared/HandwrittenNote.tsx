@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface HandwrittenNoteProps {
   children: React.ReactNode;
@@ -33,9 +36,17 @@ export function HandwrittenNote({
           {stamp}
         </div>
       )}
-      <p className="font-handwriting text-2xl sm:text-[27px] leading-snug text-[#571F35]">
-        {children}
-      </p>
+      {typeof children === "string" ? (
+        <TypewriterText
+          text={children}
+          speedMs={20}
+          className="font-handwriting text-2xl sm:text-[27px] leading-snug text-[#571F35]"
+        />
+      ) : (
+        <p className="font-handwriting text-2xl sm:text-[27px] leading-snug text-[#571F35]">
+          {children}
+        </p>
+      )}
     </aside>
   );
 }

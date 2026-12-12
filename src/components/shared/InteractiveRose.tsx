@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useExperience } from "@/context/ExperienceContext";
 import { playSoftChime } from "@/lib/soundEffects";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface InteractiveRoseProps {
   hiddenNote: string;
@@ -80,9 +81,11 @@ export function InteractiveRose({
             className="overflow-hidden"
           >
             <div className="mt-5 pt-4 border-t border-[#D6B77A]/25">
-              <p className="font-handwriting text-2xl text-[#FFF1DC] leading-snug">
-                “{hiddenNote}”
-              </p>
+              <TypewriterText
+                text={`“${hiddenNote}”`}
+                speedMs={20}
+                className="font-handwriting text-2xl text-[#FFF1DC] leading-snug"
+              />
             </div>
           </motion.div>
         )}

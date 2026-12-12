@@ -107,9 +107,11 @@ export function Chapter06TeriHarBaat() {
                     </span>
                   </div>
 
-                  <p className="font-handwriting text-2xl text-[#FFF1DC] leading-snug">
-                    {card.sheSaid}
-                  </p>
+                  <TypewriterText
+                    text={card.sheSaid}
+                    speedMs={18}
+                    className="font-handwriting text-2xl text-[#FFF1DC] leading-snug"
+                  />
                 </div>
 
                 {isRevealed && (
@@ -118,13 +120,17 @@ export function Chapter06TeriHarBaat() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mt-5 pt-4 border-t border-[#D6B77A]/25 space-y-3"
                   >
-                    <p className="text-sm text-[#FFF9F5]/90 leading-relaxed">
-                      <strong className="text-[#D6B77A]">Samajh Aaya: </strong>
-                      {card.understoodNow}
-                    </p>
-                    <p className="text-xs rounded-lg bg-[#571F35]/60 border border-[#D6B77A]/30 px-3 py-2 text-[#F7DDE5]">
-                      <strong>Lesson:</strong> {card.lesson}
-                    </p>
+                    <TypewriterText
+                      text={`Samajh Aaya: ${card.understoodNow}`}
+                      speedMs={14}
+                      className="text-sm text-[#FFF9F5]/90 leading-relaxed"
+                    />
+                    <TypewriterText
+                      text={`Lesson: ${card.lesson}`}
+                      speedMs={15}
+                      delayMs={500}
+                      className="text-xs rounded-lg bg-[#571F35]/60 border border-[#D6B77A]/30 px-3 py-2 text-[#F7DDE5]"
+                    />
                   </motion.div>
                 )}
               </motion.div>
@@ -172,9 +178,11 @@ export function Chapter06TeriHarBaat() {
               <h3 className="font-editorial text-2xl font-semibold text-[#FFF9F5] mb-3">
                 Thodi Hasi, Par Poori Izzat Ke Saath
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed text-[#F7DDE5]/90">
-                Hamesha har cheez bhaari nahi rakhni, Muskaan. Hum dono ke beech jab tu gussa hoti hai toh kabhi-kabhi halat bilkul is meme jaisi ho jaati hai, par mazaak se hatkar, aaj mujhe sach mein samajh aata hai ki teri har complaint dil se aati hai, aur uski respect sabse pehle hai.
-              </p>
+              <TypewriterText
+                text="Hamesha har cheez bhaari nahi rakhni, Muskaan. Hum dono ke beech jab tu gussa hoti hai toh kabhi-kabhi halat bilkul is meme jaisi ho jaati hai, par mazaak se hatkar, aaj mujhe sach mein samajh aata hai ki teri har complaint dil se aati hai, aur uski respect sabse pehle hai."
+                speedMs={14}
+                className="text-sm sm:text-base leading-relaxed text-[#F7DDE5]/90"
+              />
             </div>
             <HandwrittenNote stamp="From Heart" tilt="right">
               {CHAPTER_6_CONTENT.handwrittenNote}

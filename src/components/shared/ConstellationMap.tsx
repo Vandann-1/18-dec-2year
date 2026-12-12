@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useExperience } from "@/context/ExperienceContext";
 import { playSoftChime } from "@/lib/soundEffects";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 const STARS = [
   { id: 1, x: 18, y: 62, word: "Patience" },
@@ -106,14 +107,15 @@ export function ConstellationMap() {
 
       <div className="mt-4 text-center">
         {allConnected ? (
-          <motion.p
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-handwriting text-2xl text-[#FFF1DC] inline-flex items-center gap-2"
-          >
-            <Sparkles className="w-4 h-4 text-[#D6B77A]" />
-            “Patience + Listening + Respect + Maturity + Consistency = The Vandan you deserve.”
-          </motion.p>
+          <div className="inline-flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#D6B77A] shrink-0" />
+            <TypewriterText
+              as="span"
+              text="“Patience + Listening + Respect + Maturity + Consistency = The Vandan you deserve.”"
+              speedMs={18}
+              className="font-handwriting text-2xl text-[#FFF1DC]"
+            />
+          </div>
         ) : (
           <p className="text-xs text-[#F7DDE5]/75">
             Tap the glowing stars ({connectedCount}/{STARS.length} connected) to reveal the constellation message.

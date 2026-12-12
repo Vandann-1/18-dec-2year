@@ -2,6 +2,7 @@
 
 import React from "react";
 import { MediaAsset } from "@/types";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface PolaroidCardProps {
   asset: MediaAsset;
@@ -51,9 +52,12 @@ export function PolaroidCard({
         />
       </div>
       <figcaption className="mt-3 px-1 text-center">
-        <p className="font-handwriting text-xl sm:text-2xl text-[#571F35] leading-snug">
-          {caption ?? asset.caption}
-        </p>
+        <TypewriterText
+          text={caption ?? asset.caption}
+          speedMs={18}
+          showCursor={false}
+          className="font-handwriting text-xl sm:text-2xl text-[#571F35] leading-snug"
+        />
         {(note ?? asset.handwrittenNote) && (
           <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#30232B]/55">
             {note ?? asset.handwrittenNote}

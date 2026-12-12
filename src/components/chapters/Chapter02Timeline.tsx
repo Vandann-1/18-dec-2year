@@ -230,9 +230,12 @@ export function Chapter02Timeline() {
                     <h3 className="font-editorial text-2xl font-semibold text-[#FFF9F5] mt-1">
                       {moment.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#FFF9F5]/85">
-                      {moment.description}
-                    </p>
+                    <AutoTypedLetter
+                      paragraphs={[moment.description]}
+                      speedMs={13}
+                      showControls={false}
+                      paragraphClassName="mt-2.5 text-sm leading-relaxed text-[#FFF9F5]/85"
+                    />
                   </div>
 
                   <p className="mt-4 pt-3 border-t border-[#D6B77A]/20 font-handwriting text-xl text-[#FFF1DC]">

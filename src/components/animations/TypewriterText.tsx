@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import { useExperience } from "@/context/ExperienceContext";
 
 interface TypewriterTextProps {
@@ -15,7 +16,7 @@ interface TypewriterTextProps {
 
 export function TypewriterText({
   text,
-  speedMs = 18,
+  speedMs = 24,
   delayMs = 0,
   showCursor = true,
   className = "",
@@ -23,6 +24,9 @@ export function TypewriterText({
   onComplete,
 }: TypewriterTextProps) {
   const { animationsPaused, skipAnimations } = useExperience();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(containerRef, { once: true, amount: "some" });
+
   const [visibleCount, setVisibleCount] = useState<number>(
     animationsPaused || skipAnimations ? text.length : 0
   );
@@ -37,6 +41,8 @@ export function TypewriterText({
       }
       return;
     }
+
+    if (!isInView) return;
 
     setVisibleCount(0);
     completedRef.current = false;
@@ -64,21 +70,24 @@ export function TypewriterText({
       if (intervalId) clearInterval(intervalId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, speedMs, delayMs, animationsPaused, skipAnimations]);
+  }, [text, speedMs, delayMs, animationsPaused, skipAnimations, isInView]);
 
-  const isTyping = visibleCount < text.length && !animationsPaused && !skipAnimations;
+  const isTyping =
+    visibleCount < text.length && !animationsPaused && !skipAnimations;
   const Tag = as;
 
   return (
-    <Tag className={`whitespace-pre-line ${className}`}>
-      {text.slice(0, visibleCount)}
-      {showCursor && isTyping && (
-        <span
-          aria-hidden="true"
-          className="inline-block w-[2px] h-[1em] align-middle ml-0.5 bg-[#D6B77A] animate-pulse"
-        />
-      )}
-    </Tag>
+    <div ref={containerRef} className={as === "span" ? "inline" : "block"}>
+      <Tag className={`whitespace-pre-line ${className}`}>
+        {text.slice(0, visibleCount)}
+        {showCursor && isTyping && (
+          <span
+            aria-hidden="true"
+            className="inline-block w-[2px] h-[1em] align-middle ml-0.5 bg-[#D6B77A] animate-pulse"
+          />
+        )}
+      </Tag>
+    </div>
   );
 }
 
@@ -89,29 +98,33 @@ interface AutoTypedLetterProps {
   paragraphClassName?: string;
   signature?: string;
   signatureClassName?: string;
+  showControls?: boolean;
   onAllComplete?: () => void;
 }
 
 function formatStanzaLines(text: string): string {
-  // Break long paragraphs cleanly after sentence punctuation for airy, letter-like lining
   return text.replace(/([.?!])\s+(?=[A-Z])/g, "$1\n");
 }
 
 export function AutoTypedLetter({
   paragraphs,
-  speedMs = 13,
+  speedMs = 16,
   className = "",
   paragraphClassName = "",
   signature,
   signatureClassName = "",
+  showControls = true,
   onAllComplete,
 }: AutoTypedLetterProps) {
   const { animationsPaused, skipAnimations } = useExperience();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(containerRef, { once: true, amount: "some" });
+
   const [activeParaIndex, setActiveParaIndex] = useState(0);
   const [typedChars, setTypedChars] = useState(0);
   const [forceInstant, setForceInstant] = useState(false);
 
-  const formattedParagraphs = React.useMemo(
+  const formattedParagraphs = useMemo(
     () => paragraphs.map((p) => formatStanzaLines(p)),
     [paragraphs]
   );
@@ -131,6 +144,8 @@ export function AutoTypedLetter({
       return;
     }
 
+    if (!isInView) return;
+
     if (activeParaIndex >= formattedParagraphs.length) {
       onAllComplete?.();
       return;
@@ -139,13 +154,13 @@ export function AutoTypedLetter({
     const currentText = formattedParagraphs[activeParaIndex];
     const timer = setInterval(() => {
       setTypedChars((prev) => {
-        const next = prev + 2; // smooth 2-char tick for natural reading speed
+        const next = prev + 1;
         if (next >= currentText.length) {
           clearInterval(timer);
           setTimeout(() => {
             setTypedChars(0);
             setActiveParaIndex((idx) => idx + 1);
-          }, 160);
+          }, 180);
           return currentText.length;
         }
         return next;
@@ -154,35 +169,37 @@ export function AutoTypedLetter({
 
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeParaIndex, formattedParagraphs, speedMs, showAll]);
+  }, [activeParaIndex, formattedParagraphs, speedMs, showAll, isInView]);
 
   const isFinished = showAll || activeParaIndex >= formattedParagraphs.length;
 
   return (
-    <div className={className}>
-      <div className="flex items-center justify-end gap-3 mb-4">
-        {!isFinished ? (
-          <button
-            type="button"
-            onClick={() => setForceInstant(true)}
-            className="text-[11px] uppercase tracking-[0.18em] text-[#D88C9A] hover:text-[#571F35] underline underline-offset-4 cursor-pointer"
-          >
-            Show Full Text
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setForceInstant(false);
-              setActiveParaIndex(0);
-              setTypedChars(0);
-            }}
-            className="text-[11px] uppercase tracking-[0.18em] text-[#D88C9A] hover:text-[#571F35] underline underline-offset-4 cursor-pointer"
-          >
-            Replay Typing
-          </button>
-        )}
-      </div>
+    <div ref={containerRef} className={className}>
+      {showControls && (
+        <div className="flex items-center justify-end gap-3 mb-4">
+          {!isFinished ? (
+            <button
+              type="button"
+              onClick={() => setForceInstant(true)}
+              className="text-[11px] uppercase tracking-[0.18em] text-[#D88C9A] hover:text-[#571F35] underline underline-offset-4 cursor-pointer"
+            >
+              Show Full Text
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setForceInstant(false);
+                setActiveParaIndex(0);
+                setTypedChars(0);
+              }}
+              className="text-[11px] uppercase tracking-[0.18em] text-[#D88C9A] hover:text-[#571F35] underline underline-offset-4 cursor-pointer"
+            >
+              Replay Typing
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="space-y-5">
         {formattedParagraphs.map((para, idx) => {
@@ -191,7 +208,7 @@ export function AutoTypedLetter({
             showAll || idx < activeParaIndex
               ? para
               : para.slice(0, typedChars);
-          const isCurrent = !showAll && idx === activeParaIndex;
+          const isCurrent = !showAll && idx === activeParaIndex && isInView;
 
           return (
             <p

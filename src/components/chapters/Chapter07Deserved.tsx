@@ -7,7 +7,7 @@ import { getAsset } from "@/data/assets";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { PolaroidCard } from "@/components/shared/PolaroidCard";
 import { HiddenStar } from "@/components/shared/HiddenStar";
-import { TypewriterText } from "@/components/animations/TypewriterText";
+import { AutoTypedLetter, TypewriterText } from "@/components/animations/TypewriterText";
 
 const EXTRA_SPACE_PILLAR = {
   id: "space-independence",
@@ -100,11 +100,12 @@ export function Chapter07Deserved() {
                 {pillar.subtitle}
               </p>
 
-              <div className="space-y-3.5 text-[15px] sm:text-base leading-[1.82] text-[#FFF9F5]/88">
-                {pillar.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx}>{p}</p>
-                ))}
-              </div>
+              <AutoTypedLetter
+                paragraphs={pillar.paragraphs}
+                speedMs={13}
+                showControls={false}
+                paragraphClassName="text-[15px] sm:text-base leading-[1.82] text-[#FFF9F5]/88"
+              />
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#D6B77A]/25">

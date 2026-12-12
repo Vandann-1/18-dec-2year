@@ -48,13 +48,17 @@ export function Chapter13Anniversary() {
               18 December 2024, 18 December 2026
             </span>
 
-            <h2 className="font-editorial text-4xl sm:text-6xl font-semibold text-[#FFF9F5] gold-glow-text tracking-wide mb-5">
-              HAPPY 2 YEARS, MUSKAAN
-            </h2>
+            <TypewriterText
+              as="h2"
+              text="HAPPY 2 YEARS, MUSKAAN"
+              speedMs={30}
+              className="font-editorial text-4xl sm:text-6xl font-semibold text-[#FFF9F5] gold-glow-text tracking-wide mb-5"
+            />
 
             <TypewriterText
               text={"Two years of memories\nA thousand feelings\nAnd a story that will always be special to me."}
               speedMs={20}
+              delayMs={750}
               className="font-editorial italic text-xl sm:text-3xl text-[#F7DDE5] leading-relaxed"
             />
           </div>

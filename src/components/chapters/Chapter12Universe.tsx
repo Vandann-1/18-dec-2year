@@ -231,12 +231,14 @@ export function Chapter12Universe() {
                 <h3 className="font-editorial text-2xl font-semibold text-[#FFF9F5] mt-1">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#F7DDE5]/88">
-                  {item.detail}
-                </p>
+                <TypewriterText
+                  text={item.detail}
+                  speedMs={15}
+                  className="mt-2.5 text-sm leading-relaxed text-[#F7DDE5]/88"
+                />
               </div>
               <p className="mt-4 pt-3 border-t border-[#D6B77A]/20 font-handwriting text-xl text-[#FFF1DC]">
-               , {item.note}
+                {item.note}
               </p>
             </article>
           ))}
@@ -300,9 +302,11 @@ export function Chapter12Universe() {
             <h3 className="font-editorial text-3xl font-semibold text-[#FFF9F5]">
               {activeTimeline.title}
             </h3>
-            <p className="text-base leading-[1.85] text-[#FFF9F5]/90">
-              {activeTimeline.description}
-            </p>
+            <TypewriterText
+              text={activeTimeline.description}
+              speedMs={14}
+              className="text-base leading-[1.85] text-[#FFF9F5]/90"
+            />
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useExperience } from "@/context/ExperienceContext";
 import { playSoftChime } from "@/lib/soundEffects";
+import { TypewriterText } from "@/components/animations/TypewriterText";
 
 interface HiddenStarProps {
   label: string;
@@ -45,9 +46,11 @@ export function HiddenStar({ label, secretMessage }: HiddenStarProps) {
             exit={{ opacity: 0, y: -4, scale: 0.96 }}
             className="mt-3 max-w-xs rounded-2xl cream-card px-4 py-3 text-center"
           >
-            <p className="font-handwriting text-xl text-[#571F35] leading-snug">
-              “{secretMessage}”
-            </p>
+            <TypewriterText
+              text={`“${secretMessage}”`}
+              speedMs={20}
+              className="font-handwriting text-xl text-[#571F35] leading-snug"
+            />
           </motion.div>
         )}
       </AnimatePresence>

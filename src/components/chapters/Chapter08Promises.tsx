@@ -101,9 +101,12 @@ export function Chapter08Promises() {
                         <h3 className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#FFF9F5] leading-snug">
                           {promise.title}
                         </h3>
-                        <p className="mt-2 text-sm text-[#F7DDE5]/85 line-clamp-2">
-                          {promise.commitment}
-                        </p>
+                        <TypewriterText
+                          text={promise.commitment}
+                          speedMs={15}
+                          showCursor={false}
+                          className="mt-2 text-sm text-[#F7DDE5]/85 line-clamp-2"
+                        />
                       </div>
 
                       <p className="font-handwriting text-xl text-[#D6B77A]">
@@ -122,13 +125,18 @@ export function Chapter08Promises() {
                       </div>
 
                       <div className="space-y-2">
-                        <p className="text-sm sm:text-[15px] leading-relaxed text-[#30232B]">
-                          {promise.commitment}
-                        </p>
+                        <TypewriterText
+                          text={promise.commitment}
+                          speedMs={14}
+                          className="text-sm sm:text-[15px] leading-relaxed text-[#30232B]"
+                        />
                         <div className="rounded-xl bg-[#FFF1DC] p-3 border border-[#D6B77A]/40">
-                          <p className="text-xs sm:text-sm text-[#571F35] leading-relaxed">
-                            <strong>Daily Practice:</strong> {promise.actionExample}
-                          </p>
+                          <TypewriterText
+                            text={`Daily Practice: ${promise.actionExample}`}
+                            speedMs={14}
+                            delayMs={350}
+                            className="text-xs sm:text-sm text-[#571F35] leading-relaxed"
+                          />
                         </div>
                       </div>
 

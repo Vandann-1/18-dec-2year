@@ -81,9 +81,11 @@ export function Chapter09Becoming() {
                     <span className="block text-[10px] uppercase tracking-[0.2em] text-[#D88C9A] mb-1">
                       Habit To Improve
                     </span>
-                    <p className="text-xs sm:text-sm text-[#F7DDE5]/90 leading-relaxed">
-                      {item.habitToChange}
-                    </p>
+                    <TypewriterText
+                      text={item.habitToChange}
+                      speedMs={14}
+                      className="text-xs sm:text-sm text-[#F7DDE5]/90 leading-relaxed"
+                    />
                   </div>
                   <div className="sm:col-span-1 flex items-center justify-center">
                     <ArrowRight className="w-4 h-4 text-[#D6B77A] rotate-90 sm:rotate-0" />
@@ -92,15 +94,21 @@ export function Chapter09Becoming() {
                     <span className="block text-[10px] uppercase tracking-[0.2em] text-[#D6B77A] mb-1">
                       What I Realised
                     </span>
-                    <p className="text-xs sm:text-sm text-[#FFF1DC] leading-relaxed">
-                      {item.realised}
-                    </p>
+                    <TypewriterText
+                      text={item.realised}
+                      speedMs={14}
+                      delayMs={300}
+                      className="text-xs sm:text-sm text-[#FFF1DC] leading-relaxed"
+                    />
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base leading-[1.82] text-[#FFF9F5]/88 pt-1">
-                  {item.plan}
-                </p>
+                <TypewriterText
+                  text={item.plan}
+                  speedMs={12}
+                  delayMs={550}
+                  className="text-sm sm:text-base leading-[1.82] text-[#FFF9F5]/88 pt-1"
+                />
               </article>
             </ScrollReveal>
           ))}
