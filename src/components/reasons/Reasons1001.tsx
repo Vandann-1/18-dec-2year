@@ -7,6 +7,7 @@ import {
   BookOpen,
   Grid,
   Heart,
+  Pause,
   Play,
   RotateCcw,
   Search,
@@ -42,6 +43,7 @@ export function Reasons1001() {
   const [shownMilestones, setShownMilestones] = useState<number[]>([]);
   const [favouriteIds, setFavouriteIds] = useState<number[]>([]);
   const [savedIndex, setSavedIndex] = useState<number | null>(null);
+  const [autoPlaySlides, setAutoPlaySlides] = useState<boolean>(true);
 
   // Explore All grid state
   const [searchText, setSearchText] = useState("");
@@ -167,6 +169,34 @@ export function Reasons1001() {
     ((currentIndex + 1) / REASONS.length) * 100
   );
 
+  // Auto-advance every 3 seconds in slide mode (pauses on milestones, final 1001, or when paused)
+  useEffect(() => {
+    if (
+      mode !== "slide" ||
+      !autoPlaySlides ||
+      animationsPaused ||
+      activeMilestone !== null ||
+      currentReason.isFinal ||
+      currentIndex >= REASONS.length - 1
+    ) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      goToIndex(currentIndex + 1, 1);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [
+    mode,
+    autoPlaySlides,
+    animationsPaused,
+    activeMilestone,
+    currentReason.isFinal,
+    currentIndex,
+    goToIndex,
+  ]);
+
   const filteredGridReasons = useMemo(() => {
     const base =
       mode === "favourites"
@@ -234,6 +264,31 @@ export function Reasons1001() {
             >
               <Shuffle className="w-3.5 h-3.5 text-[#D88C9A]" />
               <span>SURPRISE ME</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setAutoPlaySlides((prev) => !prev);
+                if (mode === "intro") setMode("slide");
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium border cursor-pointer transition-colors ${
+                autoPlaySlides && !animationsPaused
+                  ? "bg-[#571F35] text-[#FFF1DC] border-[#D6B77A]/60"
+                  : "glass-soft text-[#F7DDE5]/80 border-[#D6B77A]/25"
+              }`}
+            >
+              {autoPlaySlides && !animationsPaused ? (
+                <>
+                  <Pause className="w-3.5 h-3.5 text-[#D6B77A]" />
+                  <span>AUTO 3s: ON</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5 text-[#D6B77A]" />
+                  <span>AUTO 3s: PAUSED</span>
+                </>
+              )}
             </button>
           </div>
 
